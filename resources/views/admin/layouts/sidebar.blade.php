@@ -1,368 +1,188 @@
-<!--start sidebar-->
-      <aside class="sidebar-wrapper">
-          <div class="sidebar-header">
-            <div class="logo-icon">
-              <img src="{{ asset('admin/images/logo-icon.png') }}" class="logo-img" alt="">
-            </div>
-            <div class="logo-name flex-grow-1">
-              <h5 class="mb-0">Roksyn</h5>
-            </div>
-            <div class="sidebar-close ">
-              <span class="material-symbols-outlined">close</span>
-            </div>
-          </div>
-          <div class="sidebar-nav" data-simplebar="true">
-            
-              <!--navigation-->
-              <ul class="metismenu" id="menu">
-                <li>
-                  <a href="{{ route('dashboard') }}">
-                    <div class="parent-icon"><span class="material-symbols-outlined">home</span>
-                    </div>
+<aside class="sidebar-wrapper">
+    <div class="sidebar-header">
+        <div class="logo-icon">
+            <img src="{{ asset('admin/images/logo-icon.png') }}" class="logo-img" alt="DonasiCare">
+        </div>
+        <div class="logo-name flex-grow-1">
+            <h5 class="mb-0 text-primary fw-bold">DonasiCare</h5>
+        </div>
+        <div class="sidebar-close">
+            <span class="material-symbols-outlined">close</span>
+        </div>
+    </div>
+    <div class="sidebar-nav" data-simplebar="true">
+        <ul class="metismenu" id="menu">
+            <li class="menu-label">MAIN MENU</li>
+            <li class="{{ request()->routeIs('dashboard', 'admin.dashboard') ? 'mm-active' : '' }}">
+                <a href="{{ route('dashboard') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">dashboard</span></div>
                     <div class="menu-title">Dashboard</div>
-                  </a>
-                </li>
-                <li>
-                  <a href="javascript:;" class="has-arrow">
-                    <div class="parent-icon"><span class="material-symbols-outlined">apps</span>
-                    </div>
-                    <div class="menu-title">Application</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Email</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Chat Box</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>File Manager</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Contatcs</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Todo List</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Invoice</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Calendar</a>
-                    </li>
-                  </ul>
-                </li>
-                <li class="menu-label">UI Elements</li>
-                <li>
-                  <a href="javascript:;" class="has-arrow">
-                    <div class="parent-icon"><span class="material-symbols-outlined">widgets</span>
-                    </div>
-                    <div class="menu-title">Widgets</div>
-                  </a>
-                  <ul>
-                    <li> <a href="{{ route('widgetData') }}"><span class="material-symbols-outlined">arrow_right</span>Data Widget</a>
-                    </li>
-                    <li> <a href="{{ route('widgetStatic') }}"><span class="material-symbols-outlined">arrow_right</span>Widget Static</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a href="javascript:;" class="has-arrow">
-                    <div class="parent-icon"><span class="material-symbols-outlined">shopping_cart</span>
-                    </div>
-                    <div class="menu-title">eCommerce</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Add Product</a>
-                    </li>
-                    <li> <a href="{{ route('ecommerce.products') }}"><span class="material-symbols-outlined">arrow_right</span>Products</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Customers</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Customer Details</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Orders</a>
-                    </li>
-                    <li> <a href="{{ route('ecommerce.orderDetails') }}"><span class="material-symbols-outlined">arrow_right</span>Order Details</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">redeem</span>
-                    </div>
-                    <div class="menu-title">Components</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Alerts</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Accordions</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Badges</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Buttons</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Cards</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Lightbox</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Carousels</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>List Groups</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Media Objects</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Modals</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Navs & Tabs</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Pagination</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Popovers & Tooltips</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Progress</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Spinners</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Notifications</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">add_reaction</span>
-                    </div>
-                    <div class="menu-title">Icons</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Line Icons</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Boxicons</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Feather Icons</a>
-                    </li>
-                  </ul>
-                </li>
-                <li class="menu-label">Forms & Tables</li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">diamond</span>
-                    </div>
-                    <div class="menu-title">Forms</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Form Elements</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Input Groups</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Radios & Checkboxes</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Forms Layouts</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Form Validation</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Form Wizard</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>File Upload</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Date Pickers</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Select2</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Form Repeater</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">backup_table</span>
-                    </div>
-                    <div class="menu-title">Tables</div>
-                  </a>
-                  <ul>
-                    <li> <a href="{{ route('tableBasic') }}"><span class="material-symbols-outlined">arrow_right</span>Basic Table</a>
-                    </li>
-                    <li> <a href="{{ route('tableDatatable') }}"><span class="material-symbols-outlined">arrow_right</span>Data Table</a>
-                    </li>
-                  </ul>
-                </li>
-                <li class="menu-label">Pages</li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">lock_open</span>
-                    </div>
-                    <div class="menu-title">Authentication</div>
-                  </a>
-                  <ul>
-                    <li><a class="has-arrow" href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Basic</a>
-                      <ul>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Login</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Register</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Forgot Password</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Reset Password</a></li>
-                      </ul>
-                    </li>
-                    <li><a class="has-arrow" href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Cover</a>
-                      <ul>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Login</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Register</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Forgot Password</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Reset Password</a></li>
-                      </ul>
-                    </li>
-                    <li><a class="has-arrow" href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Boxed</a>
-                      <ul>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Login</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Register</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Forgot Password</a></li>
-                        <li><a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Reset Password</a></li>
-                      </ul>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a href="{{ route('userProfile') }}">
-                    <div class="parent-icon"><span class="material-symbols-outlined">account_circle</span>
-                    </div>
-                    <div class="menu-title">User Profile</div>
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ route('timeline') }}">
-                    <div class="parent-icon"><span class="material-symbols-outlined">hotel_class</span>
-                    </div>
-                    <div class="menu-title">Timeline</div>
-                  </a>
-                </li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">warning</span>
-                    </div>
-                    <div class="menu-title">Errors</div>
-                  </a>
-                  <ul>
-                    <li> <a href="{{ route('error403') }}" target="_blank"><span class="material-symbols-outlined">arrow_right</span>403 Error</a>
-                    </li>
-                    <li> <a href="{{ route('error404') }}" target="_blank"><span class="material-symbols-outlined">arrow_right</span>404 Error</a>
-                    </li>
-                    <li> <a href="{{ route('error500') }}" target="_blank"><span class="material-symbols-outlined">arrow_right</span>500 Error</a>
-                    </li>
-                    <li> <a href="javascript:;" target="_blank"><span class="material-symbols-outlined">arrow_right</span>Coming Soon</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">call</span>
-                    </div>
-                    <div class="menu-title">FAQ</div>
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ route('pricingTable') }}">
-                    <div class="parent-icon"><span class="material-symbols-outlined">currency_bitcoin</span>
-                    </div>
-                    <div class="menu-title">Pricing</div>
-                  </a>
-                </li>
-                <li class="menu-label">Charts & Maps</li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">monitoring</span>
-                    </div>
-                    <div class="menu-title">Charts</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Apex</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Chartjs</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">distance</span>
-                    </div>
-                    <div class="menu-title">Maps</div>
-                  </a>
-                  <ul>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Google Maps</a>
-                    </li>
-                    <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Vector Maps</a>
-                    </li>
-                  </ul>
-                </li>
-                <li class="menu-label">Others</li>
-                <li>
-                  <a class="has-arrow" href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">toc</span>
-                    </div>
-                    <div class="menu-title">Menu Levels</div>
-                  </a>
-                  <ul>
-                    <li> <a class="has-arrow" href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Level One</a>
-                      <ul>
-                        <li> <a class="has-arrow" href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Level Two</a>
-                          <ul>
-                            <li> <a href="javascript:;"><span class="material-symbols-outlined">arrow_right</span>Level Three</a>
-                            </li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">receipt_long</span>
-                    </div>
-                    <div class="menu-title">Documentation</div>
-                  </a>
-                </li>
-                <li>
-                  <a href="javascript:;">
-                    <div class="parent-icon"><span class="material-symbols-outlined">shop</span>
-                    </div>
-                    <div class="menu-title">Support</div>
-                  </a>
-                </li>
-              </ul>
-              <!--end navigation-->
+                </a>
+            </li>
 
-              
-          </div>
-          <div class="sidebar-bottom dropdown dropup-center dropup">
-              <div class="dropdown-toggle d-flex align-items-center px-3 gap-3 w-100 h-100" data-bs-toggle="dropdown">
-                <div class="user-img">
-                   <img src="{{ asset('admin/images/avatars/01.png') }}" alt="">
-                </div>
-                <div class="user-info">
-                  <h5 class="mb-0 user-name">Jhon Maxwell</h5>
-                  <p class="mb-0 user-designation">UI Engineer</p>
-                </div>
-              </div>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  account_circle
-                  </span><span>Profile</span></a>
-                </li>
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  tune
-                  </span><span>Settings</span></a>
-                </li>
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  dashboard
-                  </span><span>Dashboard</span></a>
-                </li>
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  account_balance
-                  </span><span>Earnings</span></a>
-                </li>
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  cloud_download
-                  </span><span>Downloads</span></a>
-                </li>
-                <li>
-                  <div class="dropdown-divider mb-0"></div>
-                </li>
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  logout
-                  </span><span>Logout</span></a>
-                </li>
-              </ul>
-          </div>
-     </aside>
-     <!--end sidebar-->
+            <li class="{{ request()->routeIs('admin.donations*', 'admin.donors', 'admin.transactions') ? 'mm-active' : '' }}">
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon"><span class="material-symbols-outlined">volunteer_activism</span></div>
+                    <div class="menu-title">Manajemen Donasi</div>
+                </a>
+                <ul>
+                    <li class="{{ request()->routeIs('admin.donations*') ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.donations') }}">
+                            <span class="material-symbols-outlined">arrow_right</span>Data Donasi
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('admin.donors') ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.donors') }}">
+                            <span class="material-symbols-outlined">arrow_right</span>Data Donatur
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('admin.transactions') ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.transactions') }}">
+                            <span class="material-symbols-outlined">arrow_right</span>Riwayat Transaksi
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="{{ request()->routeIs('admin.campaigns*', 'admin.categories*') ? 'mm-active' : '' }}">
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon"><span class="material-symbols-outlined">campaign</span></div>
+                    <div class="menu-title">Kampanye Donasi</div>
+                </a>
+                <ul>
+                    <li class="{{ request()->routeIs('admin.campaigns') ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.campaigns') }}">
+                            <span class="material-symbols-outlined">arrow_right</span>Daftar Kampanye
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('admin.campaigns.create') ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.campaigns.create') }}">
+                            <span class="material-symbols-outlined">arrow_right</span>Tambah Kampanye
+                        </a>
+                    </li>
+                    <li class="{{ request()->routeIs('admin.categories*') ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.categories') }}">
+                            <span class="material-symbols-outlined">arrow_right</span>Kategori Donasi
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="{{ request()->routeIs('admin.payments.verification*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.payments.verification') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">verified</span></div>
+                    <div class="menu-title">Verifikasi Pembayaran</div>
+                    @php
+                        $pendingCount = \App\Models\Donation::where('status', 'pending')->count();
+                    @endphp
+                    @if($pendingCount > 0)
+                        <span class="badge rounded-pill bg-danger ms-auto">{{ $pendingCount }}</span>
+                    @endif
+                </a>
+            </li>
+
+            <li class="{{ request()->routeIs('admin.events*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.events') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">event</span></div>
+                    <div class="menu-title">Kegiatan Sosial</div>
+                </a>
+            </li>
+
+            <li class="{{ request()->routeIs('admin.contacts*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.contacts') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">mail</span></div>
+                    <div class="menu-title">Kotak Pesan</div>
+                    @php
+                        $unreadMsg = \App\Models\Contact::where('status', 'unread')->count();
+                    @endphp
+                    @if($unreadMsg > 0)
+                        <span class="badge rounded-pill bg-warning text-dark ms-auto">{{ $unreadMsg }}</span>
+                    @endif
+                </a>
+            </li>
+
+            <li class="menu-label">ANALITIK & LAPORAN</li>
+            <li class="{{ request()->routeIs('admin.reports*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.reports') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">assessment</span></div>
+                    <div class="menu-title">Laporan & Statistik</div>
+                </a>
+            </li>
+            <li class="{{ request()->routeIs('admin.ai-analytics*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.ai-analytics') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">psychology</span></div>
+                    <div class="menu-title">Analisis AI</div>
+                    <span class="badge rounded-pill bg-primary ms-auto">Smart</span>
+                </a>
+            </li>
+
+            <li class="menu-label">ADMIN & SISTEM</li>
+            <li class="{{ request()->routeIs('admin.activities*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.activities') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">history</span></div>
+                    <div class="menu-title">Aktivitas Admin</div>
+                </a>
+            </li>
+            <li class="{{ request()->routeIs('admin.users*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.users') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">manage_accounts</span></div>
+                    <div class="menu-title">Manajemen Admin</div>
+                </a>
+            </li>
+            <li class="{{ request()->routeIs('admin.settings*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.settings') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">settings</span></div>
+                    <div class="menu-title">Pengaturan Website</div>
+                </a>
+            </li>
+            <li class="{{ request()->routeIs('admin.help*') ? 'mm-active' : '' }}">
+                <a href="{{ route('admin.help') }}">
+                    <div class="parent-icon"><span class="material-symbols-outlined">help</span></div>
+                    <div class="menu-title">Bantuan</div>
+                </a>
+            </li>
+
+            <li class="menu-label">TAUTAN PUBLIK</li>
+            <li>
+                <a href="{{ route('home') }}" target="_blank">
+                    <div class="parent-icon"><span class="material-symbols-outlined">public</span></div>
+                    <div class="menu-title">Lihat Website</div>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="sidebar-bottom dropdown dropup-center dropup">
+        <div class="dropdown-toggle d-flex align-items-center px-3 gap-3 w-100 h-100" data-bs-toggle="dropdown">
+            <div class="user-img">
+                <img src="{{ asset('admin/images/avatars/01.png') }}" alt="Admin">
+            </div>
+            <div class="user-info">
+                <h5 class="mb-0 user-name">Super Admin</h5>
+                <p class="mb-0 user-designation">Administrator DonasiCare</p>
+            </div>
+        </div>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a class="dropdown-item" href="{{ route('admin.settings') }}">
+                    <span class="material-symbols-outlined me-2">tune</span>
+                    <span>Pengaturan</span>
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="{{ route('dashboard') }}">
+                    <span class="material-symbols-outlined me-2">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <div class="dropdown-divider mb-0"></div>
+            </li>
+            <li>
+                <a class="dropdown-item" href="{{ route('home') }}">
+                    <span class="material-symbols-outlined me-2">logout</span>
+                    <span>Kembali ke Website</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>

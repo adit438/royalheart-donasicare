@@ -1,29 +1,30 @@
 @extends('landing.layouts.app')
 @section('content')
+  <!-- Banner Section Start -->
   <section class="banner overflow-hidden p-0">
     <div class="banner-slider">
       <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/children-left-alone-after-hostilities-2021-09-24-02-51-49-utc.jpg') }}');">
         <div class="overlay"></div>
-        <div class="slide-info white  position-absolute start-50 translate-middle text-center">
-          <h1 class="white mb-4">Quality Education Through Respect & Love</h1>
-          <p class="mb-5">Lorem ipsum dolor sit o quidem officiis quis a beatae rem enim nulla odio amet consectetur adipisicing elit. Nemo quidem officiis quis a beatae rem enim nulla odio. Voluptate</p>
-          <a href="{{ route('donate') }}" class="btn-primary">Donate Now</a>
+        <div class="slide-info white position-absolute start-50 translate-middle text-center">
+          <h1 class="white mb-4">Pendidikan Berkualitas Penuh Kasih & Kepedulian</h1>
+          <p class="mb-5">Bersama DonasiCare, wujudkan masa depan cerah bagi anak-anak Indonesia yang membutuhkan akses pendidikan layak dan fasilitas belajar yang memadai.</p>
+          <a href="{{ route('donate') }}" class="btn-primary">Donasi Sekarang</a>
         </div>
       </div>
       <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/indian-child-2021-09-03-12-46-58-utc.jpg') }}');">
         <div class="overlay"></div>
         <div class="slide-info white position-absolute start-50 translate-middle text-center">
-          <h1 class="white mb-4">We Help all people in need all around the world</h1>
-          <p class="mb-5">Lorem ipsum dolor sit o quidem officiis quis a beatae rem enim nulla odio amet consectetur adipisicing elit. Nemo quidem officiis quis a beatae rem enim nulla odio. Voluptate</p>
-          <a href="{{ route('about') }}" class="btn-primary">Know More</a>
+          <h1 class="white mb-4">Membantu Sesama yang Membutuhkan di Seluruh Penjuru</h1>
+          <p class="mb-5">Setiap uluran tangan Anda adalah secercah harapan bagi saudara-saudara kita yang berjuang melawan kemiskinan dan kesulitan hidup.</p>
+          <a href="{{ route('about') }}" class="btn-primary">Pelajari Lebih Lanjut</a>
         </div>
       </div>
       <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}');">
         <div class="overlay"></div>
         <div class="slide-info white position-absolute start-50 translate-middle text-center">
-          <h1 class="white mb-4">Hepling hand to those in need of help</h1>
-          <p class="mb-5">Lorem ipsum dolor sit o quidem officiis quis a beatae rem enim nulla odio amet consectetur adipisicing elit. Nemo quidem officiis quis a beatae rem enim nulla odio. Voluptate</p>
-          <a href="{{ route('about') }}" class="btn-primary">Read More</a>
+          <h1 class="white mb-4">Uluran Tangan Kebaikan Bersama DonasiCare</h1>
+          <p class="mb-5">Salurkan kepedulian Anda secara aman, transparan, dan terpercaya melalui berbagai program bantuan sosial dan kemanusiaan.</p>
+          <a href="{{ route('causes.index') }}" class="btn-primary">Lihat Program</a>
         </div>
       </div>
     </div>
@@ -39,17 +40,17 @@
             <div class="about-left position-relative">
               <img src="{{ asset('landing/images/group-of-indian-children-in-a-small-village-near-gwalior-in-the-madhya-pradesh-region-of-india_t20_bzPEbV.jpg') }}" alt="about-image" class="w-100">
               <div class="exp-box playfair border border-5 border-white bg-secondary white h3 mb-0 fw-bold position-absolute text-center text-md-start">
-                <span>20 Years Of <span class="d-block"> Experience</span></span>
+                <span>Pengabdian <span class="d-block"> Nyata</span></span>
               </div>
             </div>
           </div>
           <div class="col-lg-6">
             <div class="about-right mb-0 ms-lg-2 text-center text-lg-start">
-              <span class="blue playfair fw-bold h4">Helping Today</span>
-              <h2 class="mb-3 mt-1">Our Goal is to Help Poor People</h2>
-              <p class="mb-2">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores aperiam, dolor mollitia facere modi, quisquam nobis, tenetur.</p>
-              <p class="mb-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores aperiam, dolor mollitia facere modi, quisquam nobis, tenetur dicta accusamus nemo aliquid sequi ullam voluptatem. nihil in tempore.</p>
-              <a href="{{ route('about') }}" class="btn-primary mt-2">More About</a>
+              <span class="blue playfair fw-bold h4">Peduli Sesama</span>
+              <h2 class="mb-3 mt-1">Misi Kami Membantu Masyarakat yang Membutuhkan</h2>
+              <p class="mb-2">DonasiCare adalah platform sosial yang berdedikasi untuk menciptakan perubahan positif berkelanjutan melalui program bantuan terstruktur dan transparan.</p>
+              <p class="mb-4">Kami percaya bahwa setiap individu berhak mendapatkan kehidupan yang layak, akses kesehatan, serta pendidikan berkualitas. Dukungan Anda menjadi kekuatan bagi kami untuk terus melangkah.</p>
+              <a href="{{ route('about') }}" class="btn-primary mt-2">Tentang Kami</a>
             </div>
           </div>
         </div>
@@ -62,8 +63,8 @@
                 <img src="{{ asset('landing/images/handshake.png') }}" alt="handshake icon">
               </div>
               <div class="feature-info">
-                <h4 class="mb-3"><a href="" class="blue">Help Child</a></h4>
-                <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit adipisicing elit. Asperiores </p>
+                <h4 class="mb-3"><a href="{{ route('causes.index') }}" class="blue">Bantu Anak-Anak</a></h4>
+                <p class="mb-0">Dukungan nutrisi, perlindungan, dan kesejahteraan untuk anak-anak prasejahtera.</p>
               </div>
             </div>
           </div>
@@ -73,8 +74,8 @@
                 <img src="{{ asset('landing/images/water-drop.png') }}" alt="water-drop icon">
               </div>
               <div class="feature-info">
-                <h4 class="mb-3"><a href="" class="blue">Pure Water</a></h4>
-                <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit adipisicing elit. Asperiores </p>
+                <h4 class="mb-3"><a href="{{ route('causes.index') }}" class="blue">Air Bersih & Sanitasi</a></h4>
+                <p class="mb-0">Pembangunan sumur air bersih dan sarana sanitasi di pelosok daerah.</p>
               </div>
             </div>
           </div>
@@ -84,8 +85,8 @@
                 <img src="{{ asset('landing/images/heart-rate.png') }}" alt="heart-rate icon">
               </div>
               <div class="feature-info">
-                <h4 class="mb-3"><a href="" class="blue">We Care</a></h4>
-                <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit adipisicing elit. Asperiores </p>
+                <h4 class="mb-3"><a href="{{ route('causes.index') }}" class="blue">Layanan Kesehatan</a></h4>
+                <p class="mb-0">Bantuan pengobatan dan pemeriksaan gratis bagi keluarga tidak mampu.</p>
               </div>
             </div>
           </div>
@@ -95,8 +96,8 @@
                 <img src="{{ asset('landing/images/education.png') }}" alt="education icon">
               </div>
               <div class="feature-info">
-                <h4 class="mb-3"><a href="" class="blue">Education</a></h4>
-                <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit adipisicing elit. Asperiores </p>
+                <h4 class="mb-3"><a href="{{ route('causes.index') }}" class="blue">Akses Pendidikan</a></h4>
+                <p class="mb-0">Beasiswa sekolah dan perlengkapan belajar bagi generasi penerus bangsa.</p>
               </div>
             </div>
           </div>
@@ -109,30 +110,30 @@
   <!-- Donation Banner Section Start -->
   <section class="dono-banner">
     <div class="container">
-      <div class="dono-banner-inner text-center  bg-primary">
+      <div class="dono-banner-inner text-center bg-primary">
         <div class="row gx-0 align-items-center">
           <div class="col-lg-5">
             <div class="dono-banner-left px-5 py-7 white position-relative" style="background-image: url('{{ asset('landing/images/children-left-alone-after-hostilities-2021-09-24-02-51-49-utc.jpg') }}');">
               <div class="overlay"></div>
               <div class="position-relative">
-                <span>Medicine</span>
-                <h2 class="mb-4 white mt-1">We Are Love Charity Foundation</h2>
-                <p class="mb-4">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Perferendis saepe eum quasi eos amet assumenda.</p>
+                <span>Kesehatan</span>
+                <h2 class="mb-4 white mt-1">DonasiCare Peduli Kesehatan Dhuafa</h2>
+                <p class="mb-4">Memberikan bantuan obat-obatan dan perawatan medis intensif bagi pasien prasejahtera.</p>
                 <ul class="d-flex justify-content-center list-unstyled gap-3 flex-wrap">
-                  <li>Goal: <span class="fw-bold">$25 000</span></li>
-                  <li>Date: <span class="fw-bold">23 Jan 2025</span></li>
+                  <li>Target: <span class="fw-bold">Rp 50.000.000</span></li>
+                  <li>Status: <span class="fw-bold">Aktif Berjalan</span></li>
                 </ul>
               </div>
             </div>
           </div>
           <div class="col-lg-7">
             <div class="dono-banner-right white px-5 py-7">
-              <span>Education</span>
-              <h2 class="mb-4 white m-auto mt-1">Delivering love, help and hope</h2>
-              <p class="mb-4">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Perferendis saepe eum quasi eos amet assumenda ipsam consectetur veniam dolorum.</p>
+              <span>Pendidikan</span>
+              <h2 class="mb-4 white m-auto mt-1">Menghadirkan Cinta, Bantuan, dan Harapan</h2>
+              <p class="mb-4">Program beasiswa dan pembangunan ruang kelas darurat agar anak-anak tidak putus sekolah.</p>
               <ul class="d-flex flex-wrap justify-content-center list-unstyled gap-3">
-                <li>Goal: <span class="fw-bold">$25 000</span></li>
-                <li>Date: <span class="fw-bold">23 Jan 2025</span></li>
+                <li>Target: <span class="fw-bold">Rp 100.000.000</span></li>
+                <li>Penyaluran: <span class="fw-bold">Tepat Sasaran</span></li>
               </ul>
             </div>
           </div>
@@ -147,98 +148,143 @@
     <div class="container">
       <div class="donation-inner">
         <div class="donation-title w-md-50 m-auto text-center mb-5">
-          <span class="blue h4 fw-bold playfair">What we do</span>
-          <h2 class="mb-0 mt-1">You can help the kids by donating</h2>
+          <span class="blue h4 fw-bold playfair">Program Unggulan</span>
+          <h2 class="mb-0 mt-1">Bantu Mereka Melalui Donasi Terbaik Anda</h2>
         </div>
         <div class="donation-body">
           <div class="row gy-4">
-            <div class="col-lg-4 col-md-6">
-              <div class="donation-box p-3 border boder-1 border-light bg-white">
-                <div class="donation-image mb-3">
-                  <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="donation image" class="w-100">
-                </div>
-                <div class="donation-info">
-                  <span class="playfair blue fw-bold">Charity</span>
-                  <h4 class="my-2"><a href="{{ route('causes.detail') }}" class="primary">Financial help for poor, needy families</a></h4>
-                  <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit Praesentium.</p>
-                  <div class="progress-bar-section my-4">
-                    <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" aria-label="Basic example" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
-                      <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: 85%">
-                        <div class="percentage-wrapper position-absolute p-2 bg-green white d-flex align-items-center justify-content-between">
-                          <span class="progress-num small" data-val="80"></span><Span>%</Span>
-                        </div>
+            @if(isset($featuredCampaigns) && $featuredCampaigns->count() > 0)
+              @foreach($featuredCampaigns->take(3) as $campaign)
+                @php
+                  $progress = $campaign->target_amount > 0 ? min(100, round(($campaign->current_amount / $campaign->target_amount) * 100)) : 0;
+                @endphp
+                <div class="col-lg-4 col-md-6">
+                  <div class="donation-box p-3 border boder-1 border-light bg-white rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="donation-image mb-3 overflow-hidden rounded-2">
+                        @if($campaign->image)
+                          <img src="{{ asset('storage/' . $campaign->image) }}" alt="{{ $campaign->title }}" class="w-100 object-fit-cover" style="height: 220px;" onerror="this.onerror=null;this.src='{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}';">
+                        @else
+                          <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="{{ $campaign->title }}" class="w-100 object-fit-cover" style="height: 220px;">
+                        @endif
+                      </div>
+                      <div class="donation-info">
+                        <span class="playfair blue fw-bold">{{ $campaign->category->name ?? 'Sosial' }}</span>
+                        <h4 class="my-2"><a href="{{ route('causes.detail') }}?id={{ $campaign->id }}" class="primary">{{ Str::limit($campaign->title, 48) }}</a></h4>
+                        <p class="mb-0 small text-muted">{{ Str::limit($campaign->description, 90) }}</p>
                       </div>
                     </div>
-                  </div> 
-                  <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap">
-                    <li><span class="fw-bold">$25,270</span> Raised</li>
-                    <li><span class="fw-bold">$30000</span> Goal</li>
-                  </ul>
-                  <ul class="d-flex flex-wrap gap-3 list-unstyled secondary">
-                    <li><a href="{{ route('donate') }}" class="btn-primary">Donate Now</a></li>
-                    <li><a href="{{ route('causes.detail') }}" class="btn-secondary">View More</a></li>
-                  </ul>
+                    <div>
+                      <div class="progress-bar-section my-3">
+                        <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" style="height: 12px">
+                          <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: {{ $progress }}%">
+                            <div class="percentage-wrapper position-absolute p-1 px-2 bg-green white d-flex align-items-center">
+                              <span class="progress-num small">{{ $progress }}%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div> 
+                      <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap small">
+                        <li><span class="fw-bold">Rp {{ number_format($campaign->current_amount, 0, ',', '.') }}</span> Terkumpul</li>
+                        <li>Target: <span class="fw-bold">Rp {{ number_format($campaign->target_amount, 0, ',', '.') }}</span></li>
+                      </ul>
+                      <ul class="d-flex flex-wrap gap-2 list-unstyled secondary mb-0">
+                        <li><a href="{{ route('donate') }}?campaign_id={{ $campaign->id }}" class="btn-primary py-2 px-3 small">Donasi Sekarang</a></li>
+                        <li><a href="{{ route('causes.detail') }}?id={{ $campaign->id }}" class="btn-secondary py-2 px-3 small">Detail</a></li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-              <div class="donation-box p-3 border boder-1 border-light bg-white">
-                <div class="donation-image mb-3">
-                  <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-portrat-of-romani-schoolgirl-looking-at-the-camera-younger-siblings_t20_JJYomO.jpg') }}" alt="donation image" class="w-100">
-                </div>
-                <div class="donation-info">
-                  <span class="playfair blue fw-bold">Education</span>
-                  <h4 class="my-2"><a href="{{ route('causes.detail') }}" class="primary">Promoting The Rights of the Children</a></h4>
-                  <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit Praesentium.</p>
-                  <div class="progress-bar-section my-4">
-                    <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" aria-label="Basic example" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
-                      <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: 77%">
-                        <div class="percentage-wrapper position-absolute p-2 bg-green white d-flex align-items-center justify-content-between">
-                          <span class="progress-num small" data-val="77"></span><Span>%</Span>
+              @endforeach
+            @else
+              <div class="col-lg-4 col-md-6">
+                <div class="donation-box p-3 border boder-1 border-light bg-white">
+                  <div class="donation-image mb-3">
+                    <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="donation image" class="w-100">
+                  </div>
+                  <div class="donation-info">
+                    <span class="playfair blue fw-bold">Sosial</span>
+                    <h4 class="my-2"><a href="{{ route('causes.detail') }}" class="primary">Bantuan Finansial untuk Keluarga Dhuafa</a></h4>
+                    <p class="mb-0">Membantu kebutuhan pokok dan operasional hidup keluarga prasejahtera.</p>
+                    <div class="progress-bar-section my-4">
+                      <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" style="height: 15px">
+                        <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: 85%">
+                          <div class="percentage-wrapper position-absolute p-2 bg-green white d-flex align-items-center justify-content-between">
+                            <span class="progress-num small">85%</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div> 
-                  <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap">
-                    <li><span class="fw-bold">$20,000</span> Raised</li>
-                    <li><span class="fw-bold">$30000</span> Goal</li>
-                  </ul>
-                  <ul class="d-flex flex-wrap gap-3 list-unstyled secondary">
-                    <li><a href="{{ route('donate') }}" class="btn-primary">Donate Now</a></li>
-                    <li><a href="{{ route('causes.detail') }}" class="btn-secondary">View More</a></li>
-                  </ul>
+                    </div> 
+                    <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap">
+                      <li><span class="fw-bold">Rp 25.270.000</span> Terkumpul</li>
+                      <li>Target: <span class="fw-bold">Rp 30.000.000</span></li>
+                    </ul>
+                    <ul class="d-flex flex-wrap gap-3 list-unstyled secondary">
+                      <li><a href="{{ route('donate') }}" class="btn-primary">Donasi Sekarang</a></li>
+                      <li><a href="{{ route('causes.detail') }}" class="btn-secondary">Lihat Detail</a></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="col-lg-4">
-              <div class="donation-box p-3 border boder-1 border-light bg-white">
-                <div class="donation-image mb-3">
-                  <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}" alt="donation image" class="w-100">
-                </div>
-                <div class="donation-info">
-                  <span class="playfair blue fw-bold">Healty Water</span>
-                  <h4 class="my-2"><a href="{{ route('causes.detail') }}" class="primary">Raise Fund for Clean Healthy Water</a></h4>
-                  <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit Praesentium.</p>
-                  <div class="progress-bar-section my-4">
-                    <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" aria-label="Basic example" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
-                      <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: 50%">
-                        <div class="percentage-wrapper position-absolute p-2 bg-green white d-flex align-items-center justify-content-between">
-                          <span class="progress-num small" data-val="55"></span><Span>%</Span>
+              <div class="col-lg-4 col-md-6">
+                <div class="donation-box p-3 border boder-1 border-light bg-white">
+                  <div class="donation-image mb-3">
+                    <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-portrat-of-romani-schoolgirl-looking-at-the-camera-younger-siblings_t20_JJYomO.jpg') }}" alt="donation image" class="w-100">
+                  </div>
+                  <div class="donation-info">
+                    <span class="playfair blue fw-bold">Pendidikan</span>
+                    <h4 class="my-2"><a href="{{ route('causes.detail') }}" class="primary">Dukung Hak Belajar Anak Yatim & Dhuafa</a></h4>
+                    <p class="mb-0">Penyediaan buku, seragam, dan biaya SPP bagi anak-anak berprestasi.</p>
+                    <div class="progress-bar-section my-4">
+                      <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" style="height: 15px">
+                        <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: 77%">
+                          <div class="percentage-wrapper position-absolute p-2 bg-green white d-flex align-items-center justify-content-between">
+                            <span class="progress-num small">77%</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div> 
-                  <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap">
-                    <li><span class="fw-bold">$15,000</span> Raised</li>
-                    <li><span class="fw-bold">$30000</span> Goal</li>
-                  </ul>
-                  <ul class="d-flex flex-wrap gap-3 list-unstyled secondary">
-                    <li><a href="{{ route('donate') }}" class="btn-primary">Donate Now</a></li>
-                    <li><a href="{{ route('causes.detail') }}" class="btn-secondary">View More</a></li>
-                  </ul>
+                    </div> 
+                    <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap">
+                      <li><span class="fw-bold">Rp 20.000.000</span> Terkumpul</li>
+                      <li>Target: <span class="fw-bold">Rp 30.000.000</span></li>
+                    </ul>
+                    <ul class="d-flex flex-wrap gap-3 list-unstyled secondary">
+                      <li><a href="{{ route('donate') }}" class="btn-primary">Donasi Sekarang</a></li>
+                      <li><a href="{{ route('causes.detail') }}" class="btn-secondary">Lihat Detail</a></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </div>
+              <div class="col-lg-4">
+                <div class="donation-box p-3 border boder-1 border-light bg-white">
+                  <div class="donation-image mb-3">
+                    <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}" alt="donation image" class="w-100">
+                  </div>
+                  <div class="donation-info">
+                    <span class="playfair blue fw-bold">Air Bersih</span>
+                    <h4 class="my-2"><a href="{{ route('causes.detail') }}" class="primary">Pengadaan Sarana Air Bersih Pedesaan</a></h4>
+                    <p class="mb-0">Pemberian akses air minum higienis bebas bakteri untuk warga desa terpencil.</p>
+                    <div class="progress-bar-section my-4">
+                      <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" style="height: 15px">
+                        <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: 55%">
+                          <div class="percentage-wrapper position-absolute p-2 bg-green white d-flex align-items-center justify-content-between">
+                            <span class="progress-num small">55%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div> 
+                    <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap">
+                      <li><span class="fw-bold">Rp 15.000.000</span> Terkumpul</li>
+                      <li>Target: <span class="fw-bold">Rp 30.000.000</span></li>
+                    </ul>
+                    <ul class="d-flex flex-wrap gap-3 list-unstyled secondary">
+                      <li><a href="{{ route('donate') }}" class="btn-primary">Donasi Sekarang</a></li>
+                      <li><a href="{{ route('causes.detail') }}" class="btn-secondary">Lihat Detail</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            @endif
           </div>
         </div>
       </div>
@@ -254,8 +300,8 @@
         <div class="row gy-5 gx-lg-5">
           <div class="col-lg-6">
             <div class="stats-left p-4 white text-center pb-4">
-              <span class="h4 playfair">Some Statistic</span>
-              <h3 class="mb-4 mt-1">Our Charity Platform Numbers And Facts</h3>
+              <span class="h4 playfair">Statistik Kebaikan</span>
+              <h3 class="mb-4 mt-1">Capaian Nyata DonasiCare Bersama Anda</h3>
               <div class="stats-left-listing">
                 <div class="row gy-5">
                   <div class="col-md-6">
@@ -264,8 +310,8 @@
                         <img src="{{ asset('landing/images/food.png') }}" alt="food">
                       </div>
                       <div class="stat-info">
-                        <span class="h1 fw-bold playfair primary">53,720</span>
-                        <p class="h5 mb-0 mt-2">Meals Served</p>
+                        <span class="h1 fw-bold playfair primary">50.000+</span>
+                        <p class="h5 mb-0 mt-2">Paket Makanan</p>
                       </div>
                     </div>
                   </div>
@@ -275,8 +321,8 @@
                         <img src="{{ asset('landing/images/save-money.png') }}" alt="save-money">
                       </div>
                       <div class="stat-info">
-                        <span class="h1 fw-bold playfair primary">2.2M</span>
-                        <p class="h5 mb-0 mt-2">Donations</p>
+                        <span class="h1 fw-bold playfair primary">Rp {{ isset($totalCollected) && $totalCollected > 0 ? number_format($totalCollected / 1000000, 1) . ' Jt' : '2.5 M+' }}</span>
+                        <p class="h5 mb-0 mt-2">Donasi Tersalurkan</p>
                       </div>
                     </div>
                   </div>
@@ -286,8 +332,8 @@
                         <img src="{{ asset('landing/images/house.png') }}" alt="house">
                       </div>
                       <div class="stat-info">
-                        <span class="h1 fw-bold playfair primary">2,372</span>
-                        <p class="h5 mb-0 mt-2">Campaigns</p>
+                        <span class="h1 fw-bold playfair primary">{{ isset($totalCampaigns) && $totalCampaigns > 0 ? $totalCampaigns : '120+' }}</span>
+                        <p class="h5 mb-0 mt-2">Program Aktif</p>
                       </div>
                     </div>
                   </div>
@@ -297,8 +343,8 @@
                         <img src="{{ asset('landing/images/couple.png') }}" alt="couple">
                       </div>
                       <div class="stat-info">
-                        <span class="h1 fw-bold playfair primary">10,523</span>
-                        <p class="h5 mb-0 mt-2">Volunteers</p>
+                        <span class="h1 fw-bold playfair primary">{{ isset($totalDonors) && $totalDonors > 0 ? $totalDonors : '1.500+' }}</span>
+                        <p class="h5 mb-0 mt-2">Orang Baik Tergabung</p>
                       </div>
                     </div>
                   </div>
@@ -308,28 +354,28 @@
           </div>
           <div class="col-lg-6">
             <div class="stats-right white text-center text-lg-start" style="margin-bottom: -60px;">
-              <span class="h4 playfair">How we can help</span>
-              <h3 class="mb-4 mt-1">Your donations can change a child’s future</h3>
+              <span class="h4 playfair">Aksi Nyata</span>
+              <h3 class="mb-4 mt-1">Donasi Anda Mampu Mengubah Masa Depan Sesama</h3>
               <div class="stat-listing text-start">
                 <ul class="d-flex align-items-center list-unstyled gap-4 p-3 bg-secondary mb-2">
                   <li><img src="{{ asset('landing/images/group.png') }}" alt="group"></li>
                   <li>
-                    <h4 class="mb-2">Volunteer</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus illo libero pariatur commodi optio impedit reiciendis quis sit neque maiores natu.</p>
+                    <h4 class="mb-2">Relawan Lapangan</h4>
+                    <p>Bergabunglah bersama ribuan relawan muda dalam menyalurkan bantuan langsung kepada masyarakat.</p>
                   </li>
                 </ul>
                 <ul class="d-flex align-items-center list-unstyled gap-4 p-3 bg-secondary mb-2">
                   <li><img src="{{ asset('landing/images/money-bag.png') }}" alt="money"></li>
                   <li>
-                    <h4 class="mb-2">Donation</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. illo dolorum libero pariatur commodi optio impedit reiciendis quis sit neque maiores natu.</p>
+                    <h4 class="mb-2">Donasi Terverifikasi</h4>
+                    <p>Setiap donasi terverifikasi oleh sistem dan admin dengan laporan transparan yang dapat dicek kapan saja.</p>
                   </li>
                 </ul>
                 <ul class="d-flex align-items-center list-unstyled gap-4 p-3 bg-secondary mb-2">
                   <li><img src="{{ asset('landing/images/briefcase.png') }}" alt="briefcase"></li>
                   <li>
-                    <h4 class="mb-2">Events & fundraising</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur elit. Temporibus illo dolorum libero pariatur commodi optio impedit reiciendis quis sit neque maiores natu.</p>
+                    <h4 class="mb-2">Aksi Cepat Tanggap</h4>
+                    <p>Penyaluran bantuan cepat untuk bencana alam, darurat medis, dan kebutuhan mendesak lainnya.</p>
                   </li>
                 </ul>
               </div>
@@ -350,47 +396,59 @@
           <div class="row align-items-center gy-4">
             <div class="col-lg-6">
               <div class="event-title-left text-center text-lg-start">
-                <span class="blue h4 fw-bold playfair">How can we help</span>
-                <h2 class="mb-0 mt-1">our upcoming latest events</h2>
+                <span class="blue h4 fw-bold playfair">Kegiatan Sosial</span>
+                <h2 class="mb-0 mt-1">Agenda & Kegiatan DonasiCare Terdekat</h2>
               </div>
             </div>
             <div class="col-lg-6">
               <div class="event-title-right text-center text-lg-end">
-                <a href="{{ route('events.index') }}" class="btn-primary">View More</a>
+                <a href="{{ route('events.index') }}" class="btn-primary">Lihat Semua Kegiatan</a>
               </div>
             </div>
           </div>
         </div>
         <div class="events-body">
           <div class="row gy-4">
-            <div class="col-md-6">
-              <div class="event-box bg-white p-4">
-                <h4><a href="{{ route('events.detail') }}" class="primary">Fine Education For poor Children</a></h4>
-                <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> March 2, 2025</p>
-                <p class="mb-0 clip">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate itaque illum nihil numquam aspernatur similique! Porro voluptate excepturi harum.</p>
+            @if(isset($upcomingEvents) && $upcomingEvents->count() > 0)
+              @foreach($upcomingEvents as $event)
+                <div class="col-md-6">
+                  <div class="event-box bg-white p-4 rounded-3 shadow-sm h-100">
+                    <h4><a href="{{ route('events.detail') }}?id={{ $event->id }}" class="primary">{{ $event->title }}</a></h4>
+                    <p class="mb-3 mt-2 text-muted small"><i class="far fa-calendar me-1"></i> {{ $event->event_date ? date('d M Y', strtotime($event->event_date)) : 'Segera' }} &bull; <i class="fas fa-map-marker-alt ms-2 me-1"></i> {{ $event->location ?? 'Indonesia' }}</p>
+                    <p class="mb-0 clip text-secondary">{{ Str::limit($event->description, 140) }}</p>
+                  </div>
+                </div>
+              @endforeach
+            @else
+              <div class="col-md-6">
+                <div class="event-box bg-white p-4">
+                  <h4><a href="{{ route('events.detail') }}" class="primary">Pemeriksaan Kesehatan Gratis Warga Desa</a></h4>
+                  <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> 15 Desember 2026</p>
+                  <p class="mb-0 clip">Layanan konsultasi dokter, cek gula darah, tensi, dan pembagian vitamin gratis bagi warga lansia dan anak-anak.</p>
+                </div>
               </div>
-            </div>
-            <div class="col-md-6">
-              <div class="event-box bg-white p-4">
-                <h4><a href="{{ route('events.detail') }}" class="primary">Drinking Water and Fresh Food 2025</a></h4>
-                <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> March 5, 2025</p>
-                <p class="mb-0 clip">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate itaque illum nihil numquam aspernatur similique! Porro voluptate excepturi harum.</p>
+              <div class="col-md-6">
+                <div class="event-box bg-white p-4">
+                  <h4><a href="{{ route('events.detail') }}" class="primary">Penyaluran Sembako & Paket Gizi Sehat</a></h4>
+                  <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> 20 Desember 2026</p>
+                  <p class="mb-0 clip">Distribusi ratusan paket sembako dan makanan bernutrisi tinggi untuk menekan angka stunting pada balita.</p>
+                </div>
               </div>
-            </div>
-            <div class="col-md-6">
-              <div class="event-box bg-white p-4">
-                <h4><a href="{{ route('events.detail') }}" class="primary">Roof over the head for needed</a></h4>
-                <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> March 2, 2025</p>
-                <p class="mb-0 clip">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate itaque illum nihil numquam aspernatur similique! Porro voluptate excepturi harum.</p>
+              <div class="col-md-6">
+                <div class="event-box bg-white p-4">
+                  <h4><a href="{{ route('events.detail') }}" class="primary">Workshop Keterampilan Wirausaha Mandiri</a></h4>
+                  <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> 25 Desember 2026</p>
+                  <p class="mb-0 clip">Pelatihan keterampilan menjahit, memasak, dan pemasaran digital bagi ibu-ibu prasejahtera agar mandiri finansial.</p>
+                </div>
               </div>
-            </div>
-            <div class="col-md-6">
-              <div class="event-box bg-white p-4">
-                <h4><a href="{{ route('events.detail') }}" class="primary">primary Education Goal 2025</a></h4>
-                <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> March 5, 2025</p>
-                <p class="mb-0 clip">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate itaque illum nihil numquam aspernatur similique! Porro voluptate excepturi harum.</p>
+              <div class="col-md-6">
+                <div class="event-box bg-white p-4">
+                  <h4><a href="{{ route('events.detail') }}" class="primary">Aksi Bersih Pantai & Tanam 1.000 Bakau</a></h4>
+                  <p class="mb-3 mt-2"><i class="far fa-calendar me-1"></i> 30 Desember 2026</p>
+                  <p class="mb-0 clip">Aksi peduli lingkungan bersama komunitas pemuda dan relawan demi menjaga kelestarian ekosistem pesisir.</p>
+                </div>
               </div>
-            </div>
+            @endif
           </div>
         </div>
       </div>
@@ -406,14 +464,14 @@
         <div class="row align-items-center gy-5">
           <div class="col-lg-8">
             <div class="volunteer-banner-left">
-              <span class="h4 fw-bold playfair">Volunteer With us</span>
-              <h2 class="mt-1 mb-3">Charity activities are taken place around the world</h2>
-              <p class="mb-0">'Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio quo est porro hic placeat sequi repellendus nemo? Doloremque, provident!</p>
+              <span class="h4 fw-bold playfair">Gabung Relawan</span>
+              <h2 class="mt-1 mb-3">Aksi Nyata Membawa Kebaikan untuk Seluruh Indonesia</h2>
+              <p class="mb-0">Wujudkan kepedulian Anda menjadi tindakan nyata di lapangan. Bergabunglah dengan keluarga besar relawan DonasiCare hari ini.</p>
             </div>
           </div>
           <div class="col-lg-4">
             <div class="volunteer-banner-right text-center text-lg-end">
-              <a href="{{ route('contact') }}" class="btn-primary">Read More</a>
+              <a href="{{ route('pages.volunteer') }}" class="btn-primary">Daftar Relawan</a>
             </div>
           </div>
         </div>
@@ -434,67 +492,55 @@
           </div>
           <div class="col-lg-6 order-1 order-lg-2 m-0">
             <div class="faq-right text-center text-lg-start">
-              <span class="h4 fw-bold playfair white">Faq</span>
-              <h2 class="mt-1 mb-5">We Need Your Help</h2>
+              <span class="h4 fw-bold playfair white">Pertanyaan Umum (FAQ)</span>
+              <h2 class="mt-1 mb-5">Kami Siap Menjawab Keraguan Anda</h2>
               <div class="faq-accordion text-start">
                 <div class="accordion" id="accordionExample">
-                  <div class="accordion-item rounded-0 mb-3 border-0 ">
+                  <div class="accordion-item rounded-0 mb-3 border-0">
                     <h2 class="accordion-header">
                       <button class="accordion-button rounded-0 bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                        01. What does your charity do?
+                        01. Apa itu platform DonasiCare?
                       </button>
                     </h2>
                     <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
                       <div class="accordion-body text">
-                        We work to provide education, healthcare, and essential support for communities in need. Every donation helps us create long-term impact and improve lives.
+                        DonasiCare adalah platform donasi dan aksi sosial online terpercaya yang memfasilitasi penggalangan dana untuk program kemanusiaan, pendidikan, kesehatan, dan penanggulangan bencana di Indonesia.
                       </div>
                     </div>
                   </div>
                   <div class="accordion-item mb-3 border-0">
                     <h2 class="accordion-header">
                       <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        02. How are donations used?
+                        02. Bagaimana dana donasi disalurkan?
                       </button>
                     </h2>
                     <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                       <div class="accordion-body text">
-                        Transparency is important to us. Your contribution goes directly toward funding our programs—such as these key initiatives. A small portion covers essential operational costs to keep our mission sustainable.
+                        Prinsip transparansi adalah prioritas kami. Seluruh dana donasi yang masuk diverifikasi oleh admin dan disalurkan secara langsung ke penerima manfaat sesuai program yang dipilih, dilengkapi dokumentasi dan laporan berkala.
                       </div>
                     </div>
                   </div>
                   <div class="accordion-item border-0 mb-3">
                     <h2 class="accordion-header">
                       <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                        03. Is my donation tax-deductible?
+                        03. Metode pembayaran apa saja yang didukung?
                       </button>
                     </h2>
                     <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                       <div class="accordion-body text">
-                        Yes. We are a registered nonprofit organization, and all donations are tax-deductible to the extent allowed by law. After donating, you’ll receive a receipt for your records.
+                        Kami mendukung transfer antar bank (BCA, Mandiri, BRI, BNI), QRIS instan, serta dompet digital (GoPay, OVO, DANA, ShopeePay) untuk kemudahan transaksi Anda.
                       </div>
                     </div>
                   </div>
                   <div class="accordion-item border-0 mb-3">
                     <h2 class="accordion-header">
                       <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                        03. Can I make a monthly donation?
+                        04. Bagaimana cara menjadi relawan DonasiCare?
                       </button>
                     </h2>
                     <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                       <div class="accordion-body text">
-                        Absolutely! Monthly giving helps us plan ahead and provide continuous support. You can easily set up a recurring donation through our secure platform.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 rounded-0">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                        03. How can I volunteer or get involved?
-                      </button>
-                    </h2>
-                    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                      <div class="accordion-body text">
-                        We welcome passionate volunteers! You can join us by helping at events, spreading awareness online, or contributing your skills. Visit our website to get started.                     
+                        Sangat mudah! Anda dapat mengisi formulir pendaftaran relawan melalui halaman Relawan atau menghubungi narahubung kami untuk bergabung dalam aksi sosial terdekat.
                       </div>
                     </div>
                   </div>
@@ -513,8 +559,8 @@
     <div class="volunteer-title section-padding">
       <div class="container">
         <div class="volunteer-title-inner text-center text-lg-start">
-          <span class="h4 fw-bold playfair white">Volunteers</span>
-          <h2 class="mt-1 mb-5 w-md-75 w-lg-50 m-auto m-lg-0">Our volunteers always going through the service</h2>
+          <span class="h4 fw-bold playfair white">Tim Relawan</span>
+          <h2 class="mt-1 mb-5 w-md-75 w-lg-50 m-auto m-lg-0">Relawan Berdedikasi di Garis Depan Kemanusiaan</h2>
         </div>
       </div>
     </div>
@@ -529,13 +575,8 @@
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
-                  <h4 class="mb-2">Anna Smith</h4>
-                  <span class="white">Volunteer</span>
-                  <ul class="social-link mt-3">
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-facebook-f"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-twitter"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-pinterest-p"></i></a></li>
-                  </ul>
+                  <h4 class="mb-2">Aisyah Putri</h4>
+                  <span class="white">Koordinator Lapangan</span>
                 </div>
               </div>
             </div>
@@ -546,13 +587,8 @@
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
-                  <h4 class="mb-2">Ery Chick</h4>
-                  <span class="white">Volunteer</span>
-                  <ul class="social-link mt-3">
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-facebook-f"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-twitter"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-pinterest-p"></i></a></li>
-                  </ul>
+                  <h4 class="mb-2">Budi Pratama</h4>
+                  <span class="white">Logistik & Distribusi</span>
                 </div>
               </div>
             </div>
@@ -563,13 +599,8 @@
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
-                  <h4 class="mb-2">Debiie Kfop</h4>
-                  <span class="white">Volunteer</span>
-                  <ul class="social-link mt-3">
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-facebook-f"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-twitter"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-pinterest-p"></i></a></li>
-                  </ul>
+                  <h4 class="mb-2">Citra Kirana</h4>
+                  <span class="white">Fasilitator Edukasi</span>
                 </div>
               </div>
             </div>
@@ -580,13 +611,8 @@
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
-                  <h4 class="mb-2">Ana Smith</h4>
-                  <span class="white">Volunteer</span>
-                  <ul class="social-link mt-3">
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-facebook-f"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-twitter"></i></a></li>
-                    <li class="d-inline-block"><a href="#" class="rounded-circle d-block me-1 text-center"><i class="fab fa-pinterest-p"></i></a></li>
-                  </ul>
+                  <h4 class="mb-2">Dian Rahayu</h4>
+                  <span class="white">Pelayanan Medis</span>
                 </div>
               </div>
             </div>
@@ -597,135 +623,6 @@
   </section>
   <!-- volunteer Section End -->
 
-  <!-- Testimonial Section Start -->
-  <section class="testimonial position-relative">
-    <div class="overlay"></div>
-    <div class="container position-relative">
-      <div class="testimonial-inner">
-        <div class="testimonial-title text-lg-end text-center">
-          <span class="h4 fw-bold playfair blue">Testimonials</span>
-          <h2 class="mt-1 mb-5 w-md-75 w-lg-50 m-auto me-lg-0">What clients say about our performance</h2>
-        </div>
-        <div class="testimonial-body">
-          <div class="testimonial-slider">
-            <div class="slide mx-3">
-              <div class="testimonial-box p-4 pb-6 text-center bg-white position-relative mb-8">
-                <div class="testimonial-icon mb-2">
-                  <img src="{{ asset('landing/images/quote.png') }}" alt="qoute icon" class="mb-1 d-inline">
-                </div>
-                <div class="testimonial-review mb-2">
-                  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Rem asperiores assumenda reprehenderit totam repellendus ex libero alias nobis nihil culpa, nam voluptatem earum voluptatem expedita officia quia modi ullam facere Consequuntur.</p>
-                  <ul class="list-unstyled d-flex gap-1 justify-content-center">
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                  </ul>
-                </div>
-                <div class="reviewer position-absolute start-50 translate-middle">
-                  <div class="reviewer-image mb-4">
-                    <img src="{{ asset('landing/images/review1.jpg') }}" alt="reviewer" class="object-fit-cover rounded-circle d-inline" style="height: 70px; width: 70px;">
-                  </div>
-                  <div class="reviewer-info">
-                    <p class="fw-bold playfair primary h5 mb-1">M Hoagland</p>
-                    <span class="small">CEO of Brandken</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="slide mx-3">
-              <div class="testimonial-box p-4 pb-6 text-center bg-white position-relative mb-8">
-                <div class="testimonial-icon mb-2">
-                  <img src="{{ asset('landing/images/quote.png') }}" alt="qoute icon" class="mb-1 d-inline">
-                </div>
-                <div class="testimonial-review mb-2">
-                  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Rem asperiores assumenda reprehenderit totam repellendus ex libero alias nobis nihil culpa, nam voluptatem earum voluptatem expedita officia quia modi ullam facere Consequuntur.</p>
-                  <ul class="list-unstyled d-flex gap-1 justify-content-center">
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="far fa-star primary"></i></li>
-                  </ul>
-                </div>
-                <div class="reviewer position-absolute  start-50 translate-middle">
-                  <div class="reviewer-image mb-4">
-                    <img src="{{ asset('landing/images/review2.jpg') }}" alt="reviewer" class="object-fit-cover rounded-circle d-inline" style="height: 70px; width: 70px;">
-                  </div>
-                  <div class="reviewer-info">
-                    <p class="fw-bold playfair primary h5 mb-1">Caeroon Diaz</p>
-                    <span class="small">CEO of Brandken</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="slide mx-3">
-              <div class="testimonial-box p-4 pb-6 text-center bg-white position-relative mb-8">
-                <div class="testimonial-icon mb-2">
-                  <img src="{{ asset('landing/images/quote.png') }}" alt="qoute icon" class="mb-1 d-inline">
-                </div>
-                <div class="testimonial-review mb-2">
-                  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Rem asperiores assumenda reprehenderit totam repellendus ex libero alias nobis nihil culpa, nam voluptatem earum voluptatem expedita officia quia modi ullam facere Consequuntur.</p>
-                  <ul class="list-unstyled d-flex gap-1 justify-content-center">
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="fas fa-star primary"></i></li>
-                    <li><i class="far fa-star primary"></i></li>
-                  </ul>
-                </div>
-                <div class="reviewer position-absolute  start-50 translate-middle">
-                  <div class="reviewer-image mb-4">
-                    <img src="{{ asset('landing/images/review3.jpg') }}" alt="reviewer" class="object-fit-cover rounded-circle d-inline" style="height: 70px; width: 70px;">
-                  </div>
-                  <div class="reviewer-info">
-                    <p class="fw-bold playfair primary h5 mb-1">Nelly Kelson</p>
-                    <span class="small">CEO of Brandken</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Testimonial Section End -->
-
-  <!-- Gallery Slider Section Start -->
-  <div class="gallery">
-      <div class="gallery-inner">
-        <div class="gallery-slider">
-          <div class="slide">
-            <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/diverse-team-of-volunteers-2021-09-24-04-19-01-utc.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/people-donating-clothing-to-charity-collection-in-2021-08-26-16-13-29-utc.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/poor-village-childrens_t20_O0NOYO.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-portrat-of-romani-schoolgirl-looking-at-the-camera-younger-siblings_t20_JJYomO.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/women-breast-cancer-support-charity-concept-2021-08-27-00-01-12-utc.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/volunteer-with-garbage-outdoors-2021-08-28-11-56-56-utc.jpg') }}" alt="gallery img">
-          </div>
-        </div>
-      </div>
-    </div>
-  <!-- Gallery Slider Section End -->
-
   <!-- Donate Section Starts -->
   <section class="donate bg-grey pb-0 position-relative z-1">
     <div class="container">
@@ -733,34 +630,34 @@
         <div class="row gx-lg-5 gy-5">
           <div class="col-lg-7">
             <div class="donate-left text-center text-lg-start">
-              <span class="h4 fw-bold playfair blue">Donate Now</span>
-              <h2 class="mt-1 mb-3">Give a helping hand for a needy people</h2>
-              <p class="mb-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias aliquam doloremque dolorem aut quo in obs!</p>
-              <p class="secondary mb-4"><span class="fw-bold">Have any question about donation?</span><span class="d-block">Call us now: +123-4567-9810</span></p>
+              <span class="h4 fw-bold playfair blue">Salurkan Donasi</span>
+              <h2 class="mt-1 mb-3">Berikan Uluran Tangan untuk Mereka yang Membutuhkan</h2>
+              <p class="mb-5">Kebaikan kecil yang Anda berikan hari ini dapat mengubah takdir hidup dan mengukir senyuman indah di wajah mereka.</p>
+              <p class="secondary mb-4"><span class="fw-bold">Butuh bantuan atau pertanyaan seputar donasi?</span><span class="d-block">Hubungi kami: +62 812-3456-7890</span></p>
               <div class="donate-type text-center">
                 <div class="row g-1">
                   <div class="col-md-3 col-6">
-                    <a href="" class="donation-type-box d-block p-3 bg-white">
+                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 bg-white">
                         <img src="{{ asset('landing/images/burger.png') }}" alt="burger icon" class="mb-2">
-                        <span class="h4 playfair fw-bold text trasnsition d-block">Foods</span>
+                        <span class="h4 playfair fw-bold text trasnsition d-block">Pangan</span>
                     </a>
                   </div>
                   <div class="col-md-3 col-6">
-                    <a href="" class="donation-type-box d-block p-3 pb-md-5 bg-secondary">
+                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 pb-md-5 bg-secondary">
                         <img src="{{ asset('landing/images/heart.png') }}" alt="heart icon" class="mb-2">
-                        <span class="h4 playfair fw-bold primary trasnsition d-block">Living</span>
+                        <span class="h4 playfair fw-bold primary trasnsition d-block">Hunian</span>
                     </a>
                   </div>
                   <div class="col-md-3 col-6">
-                    <a href="" class="donation-type-box d-block p-3 bg-white">
+                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 bg-white">
                         <img src="{{ asset('landing/images/family.png') }}" alt="family icon" class="mb-2">
-                        <span class="h4 playfair fw-bold text trasnsition d-block">Family</span>
+                        <span class="h4 playfair fw-bold text trasnsition d-block">Keluarga</span>
                     </a>
                   </div>
                   <div class="col-md-3 col-6">
-                    <a href="" class="donation-type-box d-block p-3 bg-white">
-                        <img src="{{ asset('landing/images/medicine.png') }}" alt="burger icon" class="mb-2">
-                        <span class="h4 playfair fw-bold text trasnsition d-block">Medical</span>
+                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 bg-white">
+                        <img src="{{ asset('landing/images/medicine.png') }}" alt="medicine icon" class="mb-2">
+                        <span class="h4 playfair fw-bold text trasnsition d-block">Medis</span>
                     </a>
                   </div>
                 </div>
@@ -769,15 +666,16 @@
           </div>
           <div class="col-lg-5">
             <div class="donate-right text-center" style="margin-bottom: -96px;">
-              <div class="donation-form  p-md-5 p-4 bg-primary white">
-                <h2 class="white mb-2">Start Donating Now</h2>
-                <p class="mb-4">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
-                <form>
-                  <input type="text" name="name" placeholder="Name" class="mb-3">
-                  <input type="email" name="email" placeholder="Email Address" class="mb-3">
-                  <input type="number" name="amount" placeholder="Insert Amount" class="mb-3">
-                  <textarea name="comment" placeholder="Leave A Comment" rows="4" class="mb-3"></textarea>
-                  <button class="border-0 btn-secondary">Send</button>
+              <div class="donation-form p-md-5 p-4 bg-primary white rounded-3 shadow">
+                <h2 class="white mb-2">Mulai Berdonasi</h2>
+                <p class="mb-4">Isi formulir ringkas di bawah untuk menyalurkan donasi Anda.</p>
+                <form action="{{ route('donate.store') }}" method="POST">
+                  @csrf
+                  <input type="text" name="donor_name" placeholder="Nama Lengkap" class="mb-3" required>
+                  <input type="email" name="donor_email" placeholder="Alamat Email" class="mb-3" required>
+                  <input type="number" name="amount" placeholder="Nominal Donasi (Rp)" class="mb-3" min="10000" required>
+                  <textarea name="notes" placeholder="Tuliskan Doa atau Harapan..." rows="3" class="mb-3"></textarea>
+                  <button type="submit" class="border-0 btn-secondary w-100 py-3 fw-bold">Donasi Sekarang</button>
                 </form>
               </div>
             </div>
@@ -788,62 +686,8 @@
   </section>
   <!-- Donate Section End -->
 
-  <!-- Donate-banner Section End -->
-  <section class="donate-banner position-relative">
-    <div class="overlay"></div>
-    <div class="container position-relative pt-8">
-      <div class="donate-banner-inner">
-        <div class="row">
-          <div class="col-xl-8">
-            <div class="donate-banner-left text-center white">
-              <span class="h4 fw-bold playfair">Doners</span>
-              <h2 class="w-md-75 m-auto mb-3">We Make a Difference in their Life</h2>
-              <p class="w-md-75 m-auto mb-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae delectus, fugit dignissimos qui dolorem adipisci.</p>
-              <div class="donator-slider mb-4 ">
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-01-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-02-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-03-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-04-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-01-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-02-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-03-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-04-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-                <div class="slide d-flex justify-content-center">
-                  <img src="{{ asset('landing/images/Caring-Care-Logo-01-1.jpg') }}" alt="logo" class="border boder-1 border-light">
-                </div>
-              </div>
-              <a href="{{ route('contact') }}" class="btn-primary mt-2">Read More</a>
-            </div>
-          </div>
-          <div class="col-xl-4">
-            <div class="donate-banner-right text-center">
-              <img src="{{ asset('landing/images/portrait-of-volunteer-group-posing-2021-08-28-22-12-39-utc.png') }}" alt="">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Donate-banner Section End -->
-
-  <!-- Volunteer-banner2 Section End -->
-  <section class="volunteer-banner2 overflow-hidden py-0 position-relative" style="margin-top: -100px;">
+  <!-- Volunteer-banner2 Section Start -->
+  <section class="volunteer-banner2 overflow-hidden py-0 position-relative mt-5">
       <div class="volunteer-banner2-inner">
         <div class="row align-items-stretch gx-0">
           <div class="col-xl-5 col-lg-7 order-2 order-lg-1">
@@ -852,11 +696,11 @@
             </div>
           </div>
           <div class="col-xl-7 col-lg-5 order-1 order-lg-2">
-            <div class="volunteer-banner2-right white p-4 text-center text-lg-start bg-primary h-100 d-flex align-items-center">
+            <div class="volunteer-banner2-right white p-4 p-lg-5 text-center text-lg-start bg-primary h-100 d-flex align-items-center">
               <div>
-                <h2 class="white mb-3">Let’s Become a Volunteer and Help us Build a Better World</h2>
-                <p class="mb-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quo recusandae porro incidunt minima a eum nisi inventore tenetur suscipit ipsum autem adipisci, hic quibu.</p>
-                <a href="{{ route('contact') }}" class="btn-secondary mt-2">Join Us Now</a>
+                <h2 class="white mb-3">Mari Bergabung Menjadi Relawan dan Ciptakan Perubahan Nyata</h2>
+                <p class="mb-4">Setiap detik waktu dan tenaga yang Anda dedikasikan akan menjadi jembatan harapan bagi mereka yang berada dalam keterbatasan.</p>
+                <a href="{{ route('pages.volunteer') }}" class="btn-secondary mt-2">Daftar Sekarang</a>
               </div>
             </div>
           </div>
@@ -864,77 +708,6 @@
       </div>
   </section>
   <!-- Volunteer-banner2 Section End -->
-
-  <!-- Blog Section Start -->
-  <section class="blog">
-    <div class="container">
-      <div class="blog-inner">
-        <div class="row gx-lg-5 align-items-center gy-5">
-          <div class="col-lg-3">
-            <div class="blog-left text-center text-lg-start">
-              <span class="h4 fw-bold playfair blue">From The Blog</span>
-              <h2 class=" mb-3">Latest News & Articles</h2>
-              <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec leo.</p>
-              <a href="#" class="btn-primary mt-2">More Blogs</a>
-            </div>
-          </div>
-          <div class="col-lg-9">
-            <div class="blog-right">
-              <div class="row gy-4">
-                <div class="col-md-6">
-                  <div class="blog-box">
-                    <div class="blog-image">
-                      <a href="#" class="position-relative d-block">
-                        <img src="{{ asset('landing/images/volunteer-with-garbage-outdoors-2021-08-28-11-56-56-utc.jpg') }}" alt="blog image" class="w-100">
-                        <div class="overlay"></div>
-                      </a>
-                    </div>
-                    <div class="blog-info text-center position-relative">
-                      <div class="blog-logo position-absolute top-0 start-50 translate-middle">
-                        <img src="{{ asset('landing/images/html-logo.png') }}" alt="blog logo" class="w-50 rounded-circle">
-                      </div>
-                      <div class="blog-info-top p-4 pt-5">
-                        <h4 class="mb-3"><a href="#" class="blue">Many important brands have given us their trust</a></h4>
-                        <p class="mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias maxime dolores voluptates maxime dolores voluptate sit obcaecati.</p>
-                        <a href="#" class="primary text-uppercase">Read More</a>
-                      </div>
-                      <div class="blog-info-bottom small px-4 py-3">
-                        <span>November 1, 2025</span><span>No Comments</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="blog-box">
-                    <div class="blog-image">
-                      <a href="" class="position-relative d-block">
-                        <img src="{{ asset('landing/images/volunteers-working-for-charity-foundation-2021-09-01-15-27-14-utc.jpg') }}" alt="blog image" class="w-100">
-                        <div class="overlay"></div>
-                      </a>
-                    </div>
-                    <div class="blog-info text-center position-relative">
-                      <div class="blog-logo position-absolute top-0 start-50 translate-middle">
-                        <img src="{{ asset('landing/images/html-logo.png') }}" alt="blog logo" class="w-50 rounded-circle">
-                      </div>
-                      <div class="blog-info-top p-4 pt-5">
-                        <h4 class="mb-3"><a href="#" class="blue">Save the Children’s Role in Fight Against Malnutrition</a></h4>
-                        <p class="mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias maxime dolores voluptates maxime dolores voluptate sit obcaecati.</p>
-                        <a href="#" class="primary text-uppercase">Read More</a>
-                      </div>
-                      <div class="blog-info-bottom small px-4 py-3">
-                        <span>November 1, 2025</span><span>No Comments</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Blog Section Ends -->
 
   <!-- Involvement Banner Starts -->
   <section class="involvement-banner py-5">
@@ -945,24 +718,22 @@
             <div class="involvement-banner-left">
               <ul class="list-unstyled d-flex flex-column flex-lg-row align-items-center gap-4">
                 <li>
-                  <span class="bg-white rounded-circle d-flex align-items-center justify-content-center"><img src="{{ asset('landing/images/handshake.png') }}" alt="handshake icon" class=""></span>
+                  <span class="bg-white rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;"><img src="{{ asset('landing/images/handshake.png') }}" alt="handshake icon" style="width: 32px;"></span>
                 </li>
                 <li>
-                  <h3 class="mb-0 white">Best Way ot Make a Difference in the Lives of Others</h3>
+                  <h3 class="mb-0 white">Cara Terbaik Memberikan Perubahan Nyata bagi Kehidupan Sesama</h3>
                 </li>
               </ul>
             </div>
           </div>
           <div class="col-lg-4">
             <div class="involvement-banner-right text-lg-end">
-              <a href="{{ route('contact') }}" class="btn-primary">Get Involved Now</a>
+              <a href="{{ route('contact') }}" class="btn-primary">Hubungi Kami</a>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- Involvement Banner Starts -->
-
-
-  @endsection
+  <!-- Involvement Banner Ends -->
+@endsection

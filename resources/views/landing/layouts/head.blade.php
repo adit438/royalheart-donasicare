@@ -1,7 +1,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>{{ $title ?? 'RoyalHeart – Nonprofit Charity' }}</title>
+  <title>{{ $title ?? 'DonasiCare – Platform Donasi & Kebaikan Terpercaya' }}</title>
 
   <!-- Favicon -->
   <link rel="shortcut icon" type="image/x-icon" href="{{ asset('landing/images/cropped-favicon-32x32.png') }}">
