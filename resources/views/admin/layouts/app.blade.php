@@ -1,46 +1,23 @@
 <!doctype html>
-<html lang="en" data-bs-theme="blue-theme">
+<html lang="en" data-bs-theme="dark">
 
-<head>
-  @include('admin.layouts.head')
-</head>
+@include('admin.layouts.head')
 
 <body>
 
-  <!--start header-->
-  @include('admin.layouts.header')
-  <!--end top header-->
+@include('admin.layouts.header')
 
+@include('admin.layouts.sidebar')
 
-   <!--start sidebar-->
-  @include('admin.layouts.sidebar')
-  <!--end sidebar-->
+<main class="page-content">
+    @yield('content')
+</main>
 
-  <!--start main wrapper-->
-  @yield('content')
-  <!--end main wrapper-->
+<div class="overlay btn-toggle-menu"></div>
 
-  <!--start overlay-->
-  <div class="overlay btn-toggle"></div>
-  <!--end overlay-->
+@include('admin.layouts.switcher')
 
-   <!--start footer-->
-   <footer class="page-footer">
-    <p class="mb-0">Copyright © 2024. All right reserved.</p>
-  </footer>
-  <!--end footer-->
-
-  <!--start cart-->
-  @include('admin.layouts.chart')
-  <!--end cart-->
-
-  <!--start switcher-->
-  @include('admin.layouts.switcher')
-  <!--start switcher-->
-
-  <!--bootstrap js-->
-  @include('admin.layouts.script')
+@include('admin.layouts.script')
 
 </body>
-
 </html>
