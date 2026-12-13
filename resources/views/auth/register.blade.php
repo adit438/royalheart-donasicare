@@ -2,12 +2,6 @@
 
 @section('title', 'Buat Akun - RoyalHeart')
 
-@php
-    $selectedRole = in_array(old('role', $role ?? 'donatur'), ['donatur', 'admin'])
-        ? old('role', $role ?? 'donatur')
-        : 'donatur';
-@endphp
-
 @section('content')
 <style>
     .register-section {
@@ -21,35 +15,6 @@
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
         max-width: 500px;
         margin: 0 auto;
-    }
-    .role-selector {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-    .role-option input[type="radio"] {
-        display: none;
-    }
-    .role-option label {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border: 1.5px solid #dee2e6;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: #495057;
-        transition: all 0.2s ease;
-        background: #ffffff;
-        margin-bottom: 0;
-    }
-    .role-option input[type="radio"]:checked + label {
-        border-color: #ff6b1a;
-        background-color: #fff5f0;
-        color: #ff6b1a;
     }
     .btn-orange {
         background-color: #ff6b1a !important;
@@ -79,7 +44,7 @@
     <div class="container">
         <div class="register-card">
             <h1 class="h4 fw-bold text-dark mb-1">Buat Akun Baru</h1>
-            <p class="text-muted small mb-4">Pilih peran dan lengkapi data di bawah untuk bergabung bersama RoyalHeart.</p>
+            <p class="text-muted small mb-4">Lengkapi data di bawah untuk bergabung bersama RoyalHeart.</p>
 
             @if ($errors->any())
                 <div class="alert alert-danger py-2 small">
@@ -89,27 +54,7 @@
 
             <form method="POST" action="{{ route('register.submit') }}">
                 @csrf
-
-                <div class="mb-3">
-                    <label class="form-label small fw-medium">Daftar Sebagai <span class="text-danger">*</span></label>
-                    <div class="role-selector">
-                        <div class="role-option">
-                            <input type="radio" id="role_donatur" name="role" value="donatur" {{ $selectedRole === 'donatur' ? 'checked' : '' }}>
-                            <label for="role_donatur">
-                                <i class="fas fa-hand-holding-heart"></i> Donatur
-                            </label>
-                        </div>
-                        <div class="role-option">
-                            <input type="radio" id="role_admin" name="role" value="admin" {{ $selectedRole === 'admin' ? 'checked' : '' }}>
-                            <label for="role_admin">
-                                <i class="fas fa-user-shield"></i> Admin
-                            </label>
-                        </div>
-                    </div>
-                    @error('role')
-                        <div class="text-danger small mt-1">{{ $message }}</div>
-                    @enderror
-                </div>
+                <input type="hidden" name="role" value="donatur">
 
                 <div class="mb-3">
                     <label for="name" class="form-label small fw-medium">Nama Lengkap <span class="text-danger">*</span></label>

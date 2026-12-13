@@ -1,6 +1,6 @@
 @extends('landing.layouts.app')
 
-@section('title', 'Pilih Peran Register - RoyalHeart')
+@section('title', 'Daftar Akun Donatur - RoyalHeart')
 
 @push('styles')
 <style>
@@ -28,6 +28,8 @@
         position: relative;
         overflow: hidden;
         transition: all 0.2s ease;
+        max-width: 560px;
+        margin: 0 auto;
     }
     .role-choice-card:hover {
         border-color: #ff6b1a;
@@ -37,7 +39,7 @@
     .role-text {
         position: relative;
         z-index: 2;
-        max-width: 70%;
+        max-width: 75%;
     }
     .role-watermark {
         position: absolute;
@@ -60,40 +62,22 @@
         </nav>
 
         <div class="portal-card-main">
-            <h1 class="h3 fw-bold text-center text-dark mb-2">Register pilih portal sesuai peran</h1>
+            <h1 class="h3 fw-bold text-center text-dark mb-2">Bergabung sebagai Donatur RoyalHeart</h1>
             <p class="text-muted text-center mx-auto mb-5" style="max-width: 620px;">
-                Dengan memilih portal yang tepat, Anda akan diarahkan ke halaman pendaftaran yang sesuai dengan kebutuhan dan jenis akses yang Anda perlukan.
+                Lanjutkan ke halaman pendaftaran akun donatur untuk mulai berdonasi, berkontribusi, dan memantau riwayat kebaikan Anda.
             </p>
 
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <a href="{{ route('register.role', ['role' => 'donatur']) }}" class="role-choice-card">
-                        <div class="role-text">
-                            <h3 class="h5 fw-bold text-dark mb-2">Donatur</h3>
-                            <p class="small text-muted mb-0">
-                                Berdonasi secara reguler, berkontribusi, dan tetap terhubung dengan perjalanan RoyalHeart.
-                            </p>
-                        </div>
-                        <div class="role-watermark">
-                            <i class="fas fa-hand-holding-heart fa-5x text-secondary"></i>
-                        </div>
-                    </a>
+            <a href="{{ route('register.role', ['role' => 'donatur']) }}" class="role-choice-card">
+                <div class="role-text">
+                    <h3 class="h5 fw-bold text-dark mb-2">Lanjutkan Pendaftaran Donatur</h3>
+                    <p class="small text-muted mb-0">
+                        Berdonasi secara reguler, berkontribusi, dan tetap terhubung dengan perjalanan RoyalHeart.
+                    </p>
                 </div>
-
-                <div class="col-md-6">
-                    <a href="{{ route('register.role', ['role' => 'admin']) }}" class="role-choice-card">
-                        <div class="role-text">
-                            <h3 class="h5 fw-bold text-dark mb-2">Admin</h3>
-                            <p class="small text-muted mb-0">
-                                Mengelola program donasi, kegiatan, verifikasi transaksi, dan operasional dashboard RoyalHeart.
-                            </p>
-                        </div>
-                        <div class="role-watermark">
-                            <i class="fas fa-user-shield fa-5x text-secondary"></i>
-                        </div>
-                    </a>
+                <div class="role-watermark">
+                    <i class="fas fa-hand-holding-heart fa-5x text-secondary"></i>
                 </div>
-            </div>
+            </a>
 
             <div class="text-center mt-4 small text-muted">
                 Sudah punya akun?

@@ -39,10 +39,10 @@
                 <span><i class="fas fa-map-marker-alt primary me-1"></i> Jakarta Pusat</span>
                 <span><i class="far fa-clock primary me-1"></i> 08:00 - 14:00</span>
               </div>
-              <h4 class="card-title mb-2"><a href="{{ route('events.detail') }}" class="blue">Bakti Sosial Bersih Lingkungan & Edukasi Sampah</a></h4>
+              <h4 class="card-title mb-2"><a href="{{ route('events.detail', ['event' => 'bakti-sosial']) }}" class="blue">Bakti Sosial Bersih Lingkungan & Edukasi Sampah</a></h4>
               <p class="card-text text-muted flex-grow-1 small">Aksi gotong royong pembersihan aliran sungai dan workshop pemilahan sampah plastik bersama komunitas lokal.</p>
               <div class="mt-3">
-                <a href="{{ route('events.detail') }}" class="btn btn-outline-primary w-100">Ikuti Kegiatan</a>
+                <a href="{{ route('events.detail', ['event' => 'bakti-sosial']) }}" class="btn btn-outline-primary w-100">Ikuti Kegiatan</a>
               </div>
             </div>
           </div>
@@ -62,10 +62,10 @@
                 <span><i class="fas fa-map-marker-alt primary me-1"></i> Bandung</span>
                 <span><i class="far fa-clock primary me-1"></i> 09:00 - 16:00</span>
               </div>
-              <h4 class="card-title mb-2"><a href="{{ route('events.detail') }}" class="blue">Packing & Distribusi Bantuan Pakaian Musim Dingin</a></h4>
+              <h4 class="card-title mb-2"><a href="{{ route('events.detail', ['event' => 'packing-bantuan']) }}" class="blue">Packing & Distribusi Bantuan Pakaian Musim Dingin</a></h4>
               <p class="card-text text-muted flex-grow-1 small">Mempersiapkan ribuan selimut, baju hangat, dan paket sembako untuk disalurkan ke korban bencana alam.</p>
               <div class="mt-3">
-                <a href="{{ route('events.detail') }}" class="btn btn-outline-primary w-100">Ikuti Kegiatan</a>
+                <a href="{{ route('events.detail', ['event' => 'packing-bantuan']) }}" class="btn btn-outline-primary w-100">Ikuti Kegiatan</a>
               </div>
             </div>
           </div>
@@ -85,10 +85,10 @@
                 <span><i class="fas fa-map-marker-alt primary me-1"></i> Surabaya</span>
                 <span><i class="far fa-clock primary me-1"></i> 10:00 - 15:00</span>
               </div>
-              <h4 class="card-title mb-2"><a href="{{ route('events.detail') }}" class="blue">Konser Amal & Penggalangan Dana Peduli Anak</a></h4>
+              <h4 class="card-title mb-2"><a href="{{ route('events.detail', ['event' => 'konser-amal']) }}" class="blue">Konser Amal & Penggalangan Dana Peduli Anak</a></h4>
               <p class="card-text text-muted flex-grow-1 small">Malam pertunjukan seni dan pelelangan karya seni amal demi mengumpulkan dana operasional rumah singgah.</p>
               <div class="mt-3">
-                <a href="{{ route('events.detail') }}" class="btn btn-outline-primary w-100">Ikuti Kegiatan</a>
+                <a href="{{ route('events.detail', ['event' => 'konser-amal']) }}" class="btn btn-outline-primary w-100">Ikuti Kegiatan</a>
               </div>
             </div>
           </div>
