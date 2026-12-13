@@ -59,7 +59,29 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center">
-                                    <img src="{{ asset($ev->banner_image ?? 'landing/images/events1.jpg') }}" class="rounded me-3 object-fit-cover" width="60" height="45" alt="">
+                                    @php
+                                        $eventBanner = $ev->banner_image;
+                                        $eventFallback = asset('landing/images/volunteers-filling-cardboard-boxes-2021-08-30-02-11-37-utc.jpg');
+
+                                        if (empty($eventBanner)) {
+                                            $eventImageUrl = $eventFallback;
+                                        } elseif (filter_var($eventBanner, FILTER_VALIDATE_URL)) {
+                                            $eventImageUrl = $eventBanner;
+                                        } elseif (str_starts_with($eventBanner, 'storage/')) {
+                                            $eventImageUrl = asset($eventBanner);
+                                        } elseif (str_starts_with($eventBanner, 'landing/')) {
+                                            $eventImageUrl = asset($eventBanner);
+                                        } else {
+                                            // File upload Laravel disimpan di storage/app/public/events/...
+                                            $eventImageUrl = asset('storage/' . ltrim($eventBanner, '/'));
+                                        }
+                                    @endphp
+                                    <img src="{{ $eventImageUrl }}"
+                                         class="rounded me-3 object-fit-cover"
+                                         style="width:60px;height:45px;object-fit:cover;flex-shrink:0;"
+                                         alt="Foto {{ $ev->title }}"
+                                         loading="lazy"
+                                         onerror="this.onerror=null;this.src='{{ $eventFallback }}';">
                                     <div>
                                         <h6 class="mb-0 font-14 fw-bold">{{ $ev->title }}</h6>
                                         <span class="text-secondary font-12">{{ Str::limit($ev->description, 50) }}</span>

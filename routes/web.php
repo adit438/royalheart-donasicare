@@ -117,7 +117,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/contacts/{id}', [ContactController::class, 'adminContactDestroy'])->name('admin.contacts.destroy');
 
     Route::get('/admin/reports', [AdminController::class, 'reports'])->name('admin.reports');
-    Route::get('/admin/ai-analytics', [AdminController::class, 'aiAnalytics'])->name('admin.ai-analytics');
 
     Route::get('/admin/activities', [AdminController::class, 'activities'])->name('admin.activities');
     Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');

@@ -38,7 +38,7 @@
         <div class="row align-items-center gx-lg-5 gy-5">
           <div class="col-lg-6">
             <div class="about-left position-relative">
-              <img src="{{ asset('landing/images/group-of-indian-children-in-a-small-village-near-gwalior-in-the-madhya-pradesh-region-of-india_t20_bzPEbV.jpg') }}" alt="about-image" class="w-100">
+              <img src="{{ asset('landing/images/banner.jpeg') }}" alt="about-image" class="w-100">
               <div class="exp-box playfair border border-5 border-white bg-secondary white h3 mb-0 fw-bold position-absolute text-center text-md-start">
                 <span>Pengabdian <span class="d-block"> Nyata</span></span>
               </div>
@@ -156,17 +156,23 @@
             @if(isset($featuredCampaigns) && $featuredCampaigns->count() > 0)
               @foreach($featuredCampaigns->take(3) as $campaign)
                 @php
-                  $progress = $campaign->target_amount > 0 ? min(100, round(($campaign->current_amount / $campaign->target_amount) * 100)) : 0;
+                  $progress = $campaign->target_amount > 0 ? min(100, round(($campaign->collected_amount / $campaign->target_amount) * 100)) : 0;
+                  $campaignBanner = $campaign->banner_image;
+                  if ($campaignBanner && \Illuminate\Support\Str::startsWith($campaignBanner, ['http://', 'https://'])) {
+                    $campaignImageUrl = $campaignBanner;
+                  } elseif ($campaignBanner && \Illuminate\Support\Str::startsWith($campaignBanner, 'campaigns/')) {
+                    $campaignImageUrl = asset('storage/' . $campaignBanner);
+                  } elseif ($campaignBanner) {
+                    $campaignImageUrl = asset($campaignBanner);
+                  } else {
+                    $campaignImageUrl = asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg');
+                  }
                 @endphp
                 <div class="col-lg-4 col-md-6">
                   <div class="donation-box p-3 border boder-1 border-light bg-white rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
                     <div>
                       <div class="donation-image mb-3 overflow-hidden rounded-2">
-                        @if($campaign->image)
-                          <img src="{{ asset('storage/' . $campaign->image) }}" alt="{{ $campaign->title }}" class="w-100 object-fit-cover" style="height: 220px;" onerror="this.onerror=null;this.src='{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}';">
-                        @else
-                          <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="{{ $campaign->title }}" class="w-100 object-fit-cover" style="height: 220px;">
-                        @endif
+                        <img src="{{ $campaignImageUrl }}" alt="{{ $campaign->title }}" class="w-100 object-fit-cover" style="height: 220px;" onerror="this.onerror=null;this.src='{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}';">
                       </div>
                       <div class="donation-info">
                         <span class="playfair blue fw-bold">{{ $campaign->category->name ?? 'Sosial' }}</span>
@@ -487,7 +493,7 @@
         <div class="row gx-lg-5 gy-5 gy-lg-0">
           <div class="col-lg-6 order-2 order-lg-1">
             <div class="faq-left">
-              <img src="{{ asset('landing/images/teen-volunteer-girl-2021-08-27-09-31-01-utc.jpg') }}" alt="volunteer-girl" class="w-100">
+              <img src="{{ asset('landing/images/faq.jpg') }}" alt="volunteer-girl" class="w-100">
             </div>
           </div>
           <div class="col-lg-6 order-1 order-lg-2 m-0">
@@ -571,7 +577,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/volunteers-filling-cardboard-boxes-2021-08-30-02-11-37-utc.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/profil1.jpg') }}" alt="volunteer img" class="w-100">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -583,7 +589,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/man-joining-volunteer-organization-2021-08-31-07-03-461-utc.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/profil2.jpg') }}" alt="volunteer img" class="w-100">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -595,7 +601,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/smiling-volunteer-organization-member-2021-08-31-07-03-46-utc.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/profil3.jpg') }}" alt="volunteer img" class="w-100">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -607,7 +613,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/teen-volunteer-girl-2021-08-27-09-31-01-utc.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/profil4.jpg') }}" alt="volunteer img" class="w-100">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -692,7 +698,7 @@
         <div class="row align-items-stretch gx-0">
           <div class="col-xl-5 col-lg-7 order-2 order-lg-1">
             <div class="volunteer-banner2-left h-100">
-              <img src="{{ asset('landing/images/cute-little-boy-and-girl-having-fun-together-and-playing-with-hurdled-basket-on-the-backyard-of-old_t20_B8gmZx.jpg') }}" alt="banner image" class="w-100 h-100 object-fit-cover">
+              <img src="{{ asset('landing/images/bergabung.jpg') }}" alt="banner image" class="w-100 h-100 object-fit-cover">
             </div>
           </div>
           <div class="col-xl-7 col-lg-5 order-1 order-lg-2">

@@ -84,8 +84,18 @@
                             <div class="mb-3">
                                 <label class="form-label font-13 fw-semibold">Foto Banner</label>
                                 @if($campaign->banner_image)
+                                    @php
+                                        $editBanner = $campaign->banner_image;
+                                        if (\Illuminate\Support\Str::startsWith($editBanner, ['http://', 'https://'])) {
+                                            $editImageUrl = $editBanner;
+                                        } elseif (\Illuminate\Support\Str::startsWith($editBanner, 'campaigns/')) {
+                                            $editImageUrl = asset('storage/' . $editBanner);
+                                        } else {
+                                            $editImageUrl = asset($editBanner);
+                                        }
+                                    @endphp
                                     <div class="mb-2">
-                                        <img src="{{ asset($campaign->banner_image) }}" class="rounded w-100 object-fit-cover" style="height: 120px;" alt="">
+                                        <img src="{{ $editImageUrl }}" class="rounded w-100 object-fit-cover" style="height: 120px;" alt="Foto {{ $campaign->title }}" onerror="this.onerror=null;this.src='{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}';">
                                     </div>
                                 @endif
                                 <input type="file" name="banner_image" class="form-control" accept="image/*">

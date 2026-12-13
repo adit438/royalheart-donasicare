@@ -85,7 +85,19 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center">
-                                    <img src="{{ asset($c->banner_image ?? 'landing/images/causes1.jpg') }}" class="rounded me-3 object-fit-cover" width="60" height="45" alt="">
+                                    @php
+                                        $campaignBanner = $c->banner_image;
+                                        if ($campaignBanner && \Illuminate\Support\Str::startsWith($campaignBanner, ['http://', 'https://'])) {
+                                            $campaignImageUrl = $campaignBanner;
+                                        } elseif ($campaignBanner && \Illuminate\Support\Str::startsWith($campaignBanner, 'campaigns/')) {
+                                            $campaignImageUrl = asset('storage/' . $campaignBanner);
+                                        } elseif ($campaignBanner) {
+                                            $campaignImageUrl = asset($campaignBanner);
+                                        } else {
+                                            $campaignImageUrl = asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg');
+                                        }
+                                    @endphp
+                                    <img src="{{ $campaignImageUrl }}" class="rounded me-3 object-fit-cover" width="60" height="45" alt="Foto {{ $c->title }}" onerror="this.onerror=null;this.src='{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}';">
                                     <div>
                                         <h6 class="mb-0 font-14 fw-bold">
                                             <a href="{{ route('admin.campaigns.edit', $c->id) }}" class="text-dark">{{ $c->title }}</a>

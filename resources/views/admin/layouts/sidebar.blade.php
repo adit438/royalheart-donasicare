@@ -108,13 +108,6 @@
                     <div class="menu-title">Laporan & Statistik</div>
                 </a>
             </li>
-            <li class="{{ request()->routeIs('admin.ai-analytics*') ? 'mm-active' : '' }}">
-                <a href="{{ route('admin.ai-analytics') }}">
-                    <div class="parent-icon"><span class="material-symbols-outlined">psychology</span></div>
-                    <div class="menu-title">Analisis AI</div>
-                    <span class="badge rounded-pill bg-primary ms-auto">Smart</span>
-                </a>
-            </li>
 
             <li class="menu-label">ADMIN & SISTEM</li>
             <li class="{{ request()->routeIs('admin.activities*') ? 'mm-active' : '' }}">

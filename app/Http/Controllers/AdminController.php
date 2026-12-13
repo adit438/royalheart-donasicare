@@ -197,20 +197,6 @@ class AdminController extends Controller
         return view('admin.reports', compact('donations', 'startDate', 'endDate', 'totalPeriod', 'countPeriod', 'byMethod'));
     }
 
-    public function aiAnalytics()
-    {
-        $totalDonation = Donation::where('status', 'verified')->sum('amount');
-        $activeCampaigns = Campaign::where('status', 'active')->count();
-        $topCategories = Category::withSum('campaigns', 'collected_amount')
-            ->orderByDesc('campaigns_sum_collected_amount')
-            ->take(3)
-            ->get();
-
-        $campaigns = Campaign::with('category')->latest()->take(6)->get();
-
-        return view('admin.ai-analytics', compact('totalDonation', 'activeCampaigns', 'topCategories', 'campaigns'));
-    }
-
     public function help()
     {
         return view('admin.help');

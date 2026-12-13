@@ -22,7 +22,7 @@
         <div class="row align-items-center gx-lg-5 gy-5">
           <div class="col-lg-6">
             <div class="about-left position-relative">
-              <img src="{{ asset('landing/images/group-of-indian-children-in-a-small-village-near-gwalior-in-the-madhya-pradesh-region-of-india_t20_bzPEbV.jpg') }}" alt="about-image" class="w-100 rounded">
+              <img src="{{ asset('landing/images/banner.jpeg') }}" alt="about-image" class="w-100 rounded">
               <div class="exp-box playfair border border-5 border-white bg-secondary white h3 mb-0 fw-bold position-absolute text-center text-md-start p-3">
                 <span>20+ Years Of <span class="d-block">Dedication</span></span>
               </div>
