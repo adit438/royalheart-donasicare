@@ -19,12 +19,17 @@ class EventController extends Controller
     {
         if ($slug) {
             $event = Event::where('slug', $slug)->firstOrFail();
+        } elseif (request()->filled('id')) {
+            $event = Event::findOrFail(request()->query('id'));
+        } elseif (request()->filled('event')) {
+            $event = Event::where('slug', request()->query('event'))->firstOrFail();
         } else {
             $event = Event::latest()->first();
         }
 
         $upcomingEvents = Event::where('id', '!=', $event ? $event->id : 0)
-            ->where('status', 'upcoming')
+            ->where('status', '!=', 'completed')
+            ->latest()
             ->take(3)
             ->get();
 
@@ -41,7 +46,10 @@ class EventController extends Controller
 
         if ($request->filled('search')) {
             $s = $request->search;
-            $query->where('title', 'like', "%{$s}%")->orWhere('location', 'like', "%{$s}%");
+            $query->where(function ($q) use ($s) {
+                $q->where('title', 'like', "%{$s}%")
+                    ->orWhere('location', 'like', "%{$s}%");
+            });
         }
 
         $events = $query->paginate(10)->withQueryString();

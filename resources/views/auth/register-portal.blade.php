@@ -1,6 +1,6 @@
 @extends('landing.layouts.app')
 
-@section('title', 'Daftar Akun Donatur - RoyalHeart')
+@section('title', 'Daftar Akun Donatur - DonasiCare')
 
 @push('styles')
 <style>
@@ -62,7 +62,7 @@
         </nav>
 
         <div class="portal-card-main">
-            <h1 class="h3 fw-bold text-center text-dark mb-2">Bergabung sebagai Donatur RoyalHeart</h1>
+            <h1 class="h3 fw-bold text-center text-dark mb-2">Bergabung sebagai Donatur DonasiCare</h1>
             <p class="text-muted text-center mx-auto mb-5" style="max-width: 620px;">
                 Lanjutkan ke halaman pendaftaran akun donatur untuk mulai berdonasi, berkontribusi, dan memantau riwayat kebaikan Anda.
             </p>
@@ -71,7 +71,7 @@
                 <div class="role-text">
                     <h3 class="h5 fw-bold text-dark mb-2">Lanjutkan Pendaftaran Donatur</h3>
                     <p class="small text-muted mb-0">
-                        Berdonasi secara reguler, berkontribusi, dan tetap terhubung dengan perjalanan RoyalHeart.
+                        Berdonasi secara reguler, berkontribusi, dan tetap terhubung dengan perjalanan DonasiCare.
                     </p>
                 </div>
                 <div class="role-watermark">

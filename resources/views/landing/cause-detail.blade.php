@@ -192,7 +192,7 @@
               <div class="mt-5 p-4 bg-white rounded shadow-sm text-center">
                 <i class="fas fa-hand-holding-heart primary fa-3x mb-3"></i>
                 <h5>Ingin Menjadi Relawan?</h5>
-                <p class="small text-muted mb-3">Bergabunglah dengan ribuan relawan RoyalHeart di berbagai aksi sosial nyata.</p>
+                <p class="small text-muted mb-3">Bergabunglah dengan ribuan relawan DonasiCare di berbagai aksi sosial nyata.</p>
                 <a href="{{ route('contact') }}" class="btn btn-outline-primary btn-sm">Daftar Relawan</a>
               </div>
             </div>

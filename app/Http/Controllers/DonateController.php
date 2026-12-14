@@ -5,12 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\AdminActivity;
 use App\Models\Campaign;
 use App\Models\Donation;
+use App\Services\MidtransService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class DonateController extends Controller
 {
+    public function __construct(private readonly MidtransService $midtransService)
+    {
+    }
     public function index(Request $request)
     {
         $campaigns = Campaign::where('status', 'active')->get();
@@ -32,43 +39,163 @@ class DonateController extends Controller
         $validated = $request->validate([
             'campaign_id'    => 'nullable|exists:campaigns,id',
             'donor_name'     => 'required|string|max:255',
-            'donor_email'    => 'nullable|email|max:255',
+            'donor_email'    => 'required|email|max:255',
             'donor_phone'    => 'nullable|string|max:50',
             'amount'         => 'required|numeric|min:10000',
             'payment_method' => 'required|string|max:100',
             'message'        => 'nullable|string',
             'is_anonymous'   => 'nullable|boolean',
-            'payment_proof'  => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:4096',
         ], [
-            'amount.required' => 'Nominal donasi wajib diisi.',
-            'amount.numeric'  => 'Nominal donasi harus berupa angka.',
-            'amount.min'      => 'Minimal donasi adalah Rp 10.000.',
+            'donor_email.required' => 'Alamat email wajib diisi untuk pengiriman nota/resi pembayaran.',
+            'donor_email.email'    => 'Format alamat email tidak valid.',
+            'amount.required'      => 'Nominal donasi wajib diisi.',
+            'amount.numeric'       => 'Nominal donasi harus berupa angka.',
+            'amount.min'           => 'Minimal donasi adalah Rp 10.000.',
         ]);
 
-        $proofPath = null;
-        if ($request->hasFile('payment_proof')) {
-            $proofPath = $request->file('payment_proof')->store('proofs', 'public');
+        $code = 'DNC-' . date('Ymd') . '-' . strtoupper(Str::random(6));
+
+        $donation = Donation::create([
+            'donation_code'               => $code,
+            'midtrans_order_id'           => $code,
+            'campaign_id'                 => $validated['campaign_id'] ?? null,
+            'donor_name'                  => $validated['donor_name'],
+            'donor_email'                 => $validated['donor_email'],
+            'donor_phone'                 => $validated['donor_phone'] ?? null,
+            'amount'                      => (int) $validated['amount'],
+            'payment_method'              => $validated['payment_method'],
+            'midtrans_transaction_status' => 'pending',
+            'status'                      => 'pending',
+            'message'                     => $validated['message'] ?? null,
+            'is_anonymous'                => $request->boolean('is_anonymous'),
+        ]);
+
+        try {
+            $snap = $this->midtransService->createSnapTransaction($donation);
+        } catch (\Throwable $e) {
+            $donation->delete();
+
+            return back()
+                ->withInput()
+                ->withErrors(['midtrans' => $e->getMessage()]);
         }
 
-        $code = 'DNC-' . date('Ymd') . '-' . strtoupper(Str::random(4));
+        if (!empty($snap['redirect_url'])) {
+            return redirect()->away($snap['redirect_url']);
+        }
 
-        Donation::create([
-            'donation_code' => $code,
-            'campaign_id'   => $validated['campaign_id'] ?? null,
-            'donor_name'    => $validated['donor_name'],
-            'donor_email'   => $validated['donor_email'] ?? null,
-            'donor_phone'   => $validated['donor_phone'] ?? null,
-            'amount'        => (int) $validated['amount'],
-            'payment_method'=> $validated['payment_method'],
-            'payment_proof' => $proofPath,
-            'status'        => 'pending',
-            'message'       => $validated['message'] ?? null,
-            'is_anonymous'  => $request->boolean('is_anonymous'),
+        return redirect()->route('donate.checkout', $donation->donation_code);
+    }
+
+    public function checkout(string $code): View|RedirectResponse
+    {
+        $donation = Donation::with('campaign')->where('donation_code', $code)->firstOrFail();
+
+        if ($donation->status === 'verified') {
+            return redirect()->route('donate.receipt', $donation->donation_code);
+        }
+
+        if (empty($donation->midtrans_snap_token)) {
+            $this->midtransService->createSnapTransaction($donation);
+            $donation->refresh();
+        }
+
+        $this->midtransService->expireIfOverdue($donation);
+        $donation->refresh();
+
+        $clientKey = (string) config('midtrans.client_key');
+
+        return view('landing.donate-checkout', compact('donation', 'clientKey'));
+    }
+
+    public function checkStatus(string $code): JsonResponse
+    {
+        $donation = Donation::where('donation_code', $code)->firstOrFail();
+
+        if ($donation->status === 'pending' && !$this->midtransService->expireIfOverdue($donation)) {
+            $this->midtransService->syncTransactionStatus($donation);
+        }
+
+        $donation->refresh();
+
+        return response()->json([
+            'status' => $donation->status,
+            'midtrans_transaction_status' => $donation->midtrans_transaction_status,
+            'expires_at' => $donation->expires_at?->toIso8601String(),
+            'receipt_url' => $donation->status === 'verified' ? route('donate.receipt', $donation->donation_code) : null,
         ]);
+    }
+
+    public function syncMidtransStatus(string $code): RedirectResponse
+    {
+        $donation = Donation::with('campaign')->where('donation_code', $code)->firstOrFail();
+
+        if ($this->midtransService->expireIfOverdue($donation) || $donation->status === 'rejected') {
+            return redirect()
+                ->route('donate.checkout', $donation->donation_code)
+                ->with('error', 'Pembayaran gagal otomatis karena telah melewati batas waktu 5 menit.');
+        }
+
+        $this->midtransService->syncTransactionStatus($donation);
+        $donation->refresh();
+
+        if ($donation->status === 'verified') {
+            return redirect()
+                ->route('donate.receipt', $donation->donation_code)
+                ->with('success', 'Pembayaran Midtrans Sandbox berhasil! Nota / resi resmi telah dikirim ke email ' . $donation->donor_email . '.');
+        }
+
+        if ($donation->status === 'rejected') {
+            return redirect()
+                ->route('donate.checkout', $donation->donation_code)
+                ->with('error', 'Status pembayaran Midtrans: ' . strtoupper((string) $donation->midtrans_transaction_status));
+        }
 
         return redirect()
-            ->route('donate')
-            ->with('success', 'Terima kasih atas kebaikan Anda! Donasi Anda sebesar Rp ' . number_format((int) $validated['amount'], 0, ',', '.') . ' dengan kode ' . $code . ' telah tercatat dan sedang menunggu verifikasi.');
+            ->route('donate.checkout', $donation->donation_code)
+            ->with('info', 'Status pembayaran di Midtrans Sandbox masih PENDING. Silakan selesaikan pembayaran pada popup Midtrans.');
+    }
+
+    public function receipt(string $code): View|RedirectResponse
+    {
+        $donation = Donation::with('campaign')->where('donation_code', $code)->firstOrFail();
+
+        if ($donation->status === 'pending' && !$this->midtransService->expireIfOverdue($donation)) {
+            $this->midtransService->syncTransactionStatus($donation);
+            $donation->refresh();
+        }
+
+        if ($donation->status !== 'verified') {
+            return redirect()
+                ->route('donate.checkout', $donation->donation_code)
+                ->with('info', 'Selesaikan pembayaran Midtrans terlebih dahulu untuk melihat resi.');
+        }
+
+        return view('landing.donate-receipt', compact('donation'));
+    }
+
+    public function midtransCallback(Request $request): JsonResponse
+    {
+        $payload = $request->all();
+
+        if (!$this->midtransService->verifySignature($payload)) {
+            return response()->json(['message' => 'Invalid signature'], 403);
+        }
+
+        $orderId = (string) ($payload['order_id'] ?? '');
+        $transactionStatus = (string) ($payload['transaction_status'] ?? 'pending');
+
+        $donation = Donation::where('midtrans_order_id', $orderId)
+            ->orWhere('donation_code', $orderId)
+            ->first();
+
+        if (!$donation) {
+            return response()->json(['message' => 'Donation not found'], 404);
+        }
+
+        $this->midtransService->handleTransactionStatus($donation, $transactionStatus, $payload);
+
+        return response()->json(['message' => 'OK']);
     }
 
     public function adminDonations(Request $request)
@@ -176,19 +303,37 @@ class DonateController extends Controller
 
     public function adminVerifications(Request $request)
     {
-        $query = Donation::with('campaign')->where('status', 'pending')->latest();
+        $this->midtransService->expireAllOverdue();
+
+        $query = Donation::with('campaign')->latest();
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
 
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
                 $q->where('donation_code', 'like', "%{$s}%")
+                    ->orWhere('midtrans_order_id', 'like', "%{$s}%")
+                    ->orWhere('receipt_number', 'like', "%{$s}%")
                     ->orWhere('donor_name', 'like', "%{$s}%");
             });
         }
 
         $pendingDonations = $query->paginate(15)->withQueryString();
+        $totalSettlement = Donation::where('status', 'verified')->count();
+        $totalPending = Donation::where('status', 'pending')->count();
+        $totalFailed = Donation::where('status', 'rejected')->count();
+        $isProduction = (bool) config('midtrans.is_production', false);
 
-        return view('admin.verifications', compact('pendingDonations'));
+        return view('admin.verifications', compact(
+            'pendingDonations',
+            'totalSettlement',
+            'totalPending',
+            'totalFailed',
+            'isProduction'
+        ));
     }
 
     public function verifyIndex(Request $request)
@@ -202,53 +347,52 @@ class DonateController extends Controller
         $action = $request->input('action', 'verify');
 
         if ($action === 'verify') {
-            DB::transaction(function () use ($donation) {
-                $donation->status = 'verified';
-                $donation->verified_at = now();
-                $donation->verified_by = auth()->id() ?? 1;
-                $donation->rejection_reason = null;
-                $donation->save();
+            $this->midtransService->syncTransactionStatus($donation);
+            $donation->refresh();
 
-                if ($donation->campaign_id) {
-                    $campaign = Campaign::find($donation->campaign_id);
-                    if ($campaign) {
-                        $campaign->increment('collected_amount', $donation->amount);
-                        if ($campaign->collected_amount >= $campaign->target_amount && $campaign->status === 'active') {
-                            $campaign->status = 'completed';
-                            $campaign->save();
-                        }
-                    }
-                }
+            if ($donation->status === 'verified') {
+                return back()->with('success', "Status Midtrans {$donation->donation_code} telah LUNAS (Settlement) dan resi telah dikirim ke email donatur!");
+            }
 
-                AdminActivity::log(
-                    'Verifikasi Donasi Berhasil',
-                    "Memverifikasi donasi {$donation->donation_code} sebesar Rp " . number_format($donation->amount, 0, ',', '.'),
-                    'Verifikasi Pembayaran'
-                );
-            });
-
-            return back()->with('success', "Donasi {$donation->donation_code} berhasil diverifikasi!");
+            return back()->with('info', "Status terbaru di Midtrans untuk {$donation->donation_code}: " . strtoupper((string) $donation->midtrans_transaction_status));
         }
 
         if ($action === 'reject') {
-            $reason = $request->input('reason', 'Bukti pembayaran tidak sesuai atau tidak valid');
+            $reason = $request->input('reason', 'Transaksi Midtrans expired / dibatalkan');
 
-            DB::transaction(function () use ($donation, $reason) {
-                $donation->status = 'rejected';
-                $donation->rejection_reason = $reason;
-                $donation->save();
+            $this->midtransService->handleTransactionStatus($donation, 'expire', [
+                'order_id' => $donation->midtrans_order_id ?: $donation->donation_code,
+                'transaction_status' => 'expire',
+                'reason' => $reason,
+            ]);
 
-                AdminActivity::log(
-                    'Tolak Donasi',
-                    "Menolak donasi {$donation->donation_code} alasan: {$reason}",
-                    'Verifikasi Pembayaran'
-                );
-            });
+            AdminActivity::log(
+                'Pembayaran Midtrans Expired/Dibatalkan',
+                "Menandai transaksi {$donation->donation_code} gagal/expired: {$reason}",
+                'Midtrans Payment'
+            );
 
-            return back()->with('info', "Donasi {$donation->donation_code} telah ditolak.");
+            return back()->with('info', "Transaksi {$donation->donation_code} ditandai gagal / expired.");
         }
 
         return back();
+    }
+
+    public function resendReceipt($id): RedirectResponse
+    {
+        $donation = Donation::findOrFail($id);
+
+        if ($donation->status !== 'verified') {
+            return back()->with('info', 'Resi hanya dapat dikirim untuk transaksi yang sudah lunas (Settlement).');
+        }
+
+        $sent = $this->midtransService->sendReceiptEmail($donation);
+
+        if ($sent) {
+            return back()->with('success', "Nota/resi {$donation->receipt_number} berhasil dikirim ulang ke {$donation->donor_email}.");
+        }
+
+        return back()->with('info', 'Email donatur kosong atau gagal mengirim email resi.');
     }
 
     public function updateStatus(Request $request, $id)

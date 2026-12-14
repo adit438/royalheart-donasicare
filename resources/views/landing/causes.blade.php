@@ -20,7 +20,7 @@
     <div class="container">
       <div class="text-center mb-4">
         <span class="blue playfair fw-bold h4">Program Bantuan Kemanusiaan</span>
-        <h2 class="mt-2 mb-3">Dukung Program Prioritas RoyalHeart</h2>
+        <h2 class="mt-2 mb-3">Dukung Program Prioritas DonasiCare</h2>
         <p class="text-muted mx-auto" style="max-width: 650px;">Setiap kontribusi yang Anda berikan adalah nafas baru bagi mereka yang membutuhkan. Pilih program amal di bawah ini dan jadilah bagian dari perubahan positif.</p>
       </div>
 

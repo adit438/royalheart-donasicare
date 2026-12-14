@@ -2,63 +2,20 @@
 
 @section('content')
   @php
-    $activeSlug = request()->query('event') ?? request()->route('slug') ?? 'bakti-sosial';
+    $banner = $event->banner_image ?? null;
+    $fallback = asset('landing/images/volunteers-with-garbage-outdoors-2021-08-28-11-56-56-utc.jpg');
 
-    $eventsCatalog = [
-      'bakti-sosial' => [
-        'title' => 'Bakti Sosial Bersih Lingkungan & Edukasi Sampah',
-        'date' => '15 Desember 2026',
-        'time' => '08:00 - 14:00 WIB',
-        'location' => 'Jakarta Pusat',
-        'quota' => '150 Peserta',
-        'image' => 'landing/images/volunteers-with-garbage-outdoors-2021-08-28-11-56-56-utc.jpg',
-        'description' => 'Aksi gotong royong pembersihan aliran sungai dan workshop pemilahan sampah plastik bersama komunitas lokal. Selain aksi bersih-bersih, peserta juga mendapatkan edukasi pemilahan sampah organik dan anorganik serta praktik daur ulang sederhana.',
-        'form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLSewyRQ3_O0Zd0ICHHhjVyXhE5nBa2RJoNXBKiXv69HODQyspA/viewform?usp=dialog',
-        'rundown' => [
-          ['time' => '08:00 - 08:30', 'agenda' => 'Registrasi & Pengambilan Perlengkapan', 'note' => 'Kaos, sarung tangan, trash bag disediakan panitia'],
-          ['time' => '08:30 - 09:00', 'agenda' => 'Briefing & Pembagian Kelompok Aksi', 'note' => 'Dipandu oleh koordinator lapangan'],
-          ['time' => '09:00 - 12:00', 'agenda' => 'Aksi Bersih Lingkungan & Pemilahan Sampah', 'note' => 'Penyisiran area target dan pemilahan sampah plastik'],
-          ['time' => '12:00 - 13:00', 'agenda' => 'Makan Siang & Istirahat', 'note' => 'Disediakan konsumsi oleh panitia'],
-          ['time' => '13:00 - 14:00', 'agenda' => 'Workshop Edukasi Daur Ulang & Penutupan', 'note' => 'Sesi tanya jawab dan pembagian sertifikat relawan'],
-        ],
-      ],
-      'packing-bantuan' => [
-        'title' => 'Packing & Distribusi Bantuan Pakaian Musim Dingin',
-        'date' => '22 Desember 2026',
-        'time' => '09:00 - 16:00 WIB',
-        'location' => 'Bandung',
-        'quota' => '100 Peserta',
-        'image' => 'landing/images/young-volunteers-packing-clothes-2021-09-01-15-27-23-utc.jpg',
-        'description' => 'Mempersiapkan ribuan selimut, baju hangat, dan paket sembako untuk disalurkan ke korban bencana alam. Relawan akan membantu proses sortir, pengemasan, serta penyiapan logistik pengiriman secara tertib dan terukur.',
-        'form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLSewyRQ3_O0Zd0ICHHhjVyXhE5nBa2RJoNXBKiXv69HODQyspA/viewform?usp=dialog',
-        'rundown' => [
-          ['time' => '09:00 - 09:30', 'agenda' => 'Registrasi Relawan & Briefing Posko', 'note' => 'Pembagian tugas sortir, packing, dan pendataan'],
-          ['time' => '09:30 - 12:00', 'agenda' => 'Sortir Baju Hangat, Selimut & Sembako', 'note' => 'Pengecekan kelayakan barang dan pengelompokan jenis'],
-          ['time' => '12:00 - 13:00', 'agenda' => 'Istirahat & Makan Siang', 'note' => 'Disediakan konsumsi oleh panitia'],
-          ['time' => '13:00 - 15:00', 'agenda' => 'Pengemasan Paket Bantuan & Pelabelan', 'note' => 'Penyusunan dus bantuan sesuai kebutuhan distribusi'],
-          ['time' => '15:00 - 16:00', 'agenda' => 'Pemuatan Logistik & Penutupan', 'note' => 'Pengecekan akhir jumlah paket dan dokumentasi'],
-        ],
-      ],
-      'konser-amal' => [
-        'title' => 'Konser Amal & Penggalangan Dana Peduli Anak',
-        'date' => '05 Januari 2027',
-        'time' => '10:00 - 15:00 WIB',
-        'location' => 'Surabaya',
-        'quota' => '200 Peserta',
-        'image' => 'landing/images/male-volunteer-holding-cardboard-box-2021-09-01-15-27-23-utc.jpg',
-        'description' => 'Pertunjukan seni dan pelelangan karya seni amal demi mengumpulkan dana operasional rumah singgah. Seluruh dukungan dan partisipasi hadirin ditujukan untuk menunjang kebutuhan harian dan pembinaan anak-anak di rumah singgah.',
-        'form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLSewyRQ3_O0Zd0ICHHhjVyXhE5nBa2RJoNXBKiXv69HODQyspA/viewform?usp=dialog',
-        'rundown' => [
-          ['time' => '10:00 - 10:30', 'agenda' => 'Registrasi Peserta & Pembukaan Acara', 'note' => 'Sambutan panitia dan pemaparan program rumah singgah'],
-          ['time' => '10:30 - 12:00', 'agenda' => 'Pertunjukan Seni & Penampilan Amal', 'note' => 'Penampilan seni musik dan kreativitas peserta'],
-          ['time' => '12:00 - 13:00', 'agenda' => 'Istirahat & Kunjungan Area Karya', 'note' => 'Peninjauan karya seni yang akan dilelang'],
-          ['time' => '13:00 - 14:30', 'agenda' => 'Pelelangan Karya Seni & Penggalangan Dana', 'note' => 'Sesi lelang terbuka dan pengumpulan donasi'],
-          ['time' => '14:30 - 15:00', 'agenda' => 'Rekapitulasi Sementara & Penutupan', 'note' => 'Penutupan acara dan dokumentasi bersama'],
-        ],
-      ],
-    ];
-
-    $detail = $eventsCatalog[$activeSlug] ?? $eventsCatalog['bakti-sosial'];
+    if (empty($banner)) {
+        $imageUrl = $fallback;
+    } elseif (filter_var($banner, FILTER_VALIDATE_URL)) {
+        $imageUrl = $banner;
+    } elseif (\Illuminate\Support\Str::startsWith($banner, 'events/')) {
+        $imageUrl = asset('storage/' . $banner);
+    } elseif (\Illuminate\Support\Str::startsWith($banner, ['storage/', 'landing/'])) {
+        $imageUrl = asset($banner);
+    } else {
+        $imageUrl = asset('storage/' . $banner);
+    }
   @endphp
 
   <!-- Breadcrumb Section Start -->
@@ -71,7 +28,7 @@
         <li><span class="white">/</span></li>
         <li><a href="{{ route('events.index') }}" class="white">Events</a></li>
         <li><span class="white">/</span></li>
-        <li class="primary active fw-bold">{{ $detail['title'] }}</li>
+        <li class="primary active fw-bold">{{ $event->title ?? 'Detail Kegiatan' }}</li>
       </ul>
     </div>
   </section>
@@ -80,61 +37,64 @@
   <!-- Event Detail Section Start -->
   <section class="event-detail-section py-5">
     <div class="container">
-      <div class="row gy-5">
-        <div class="col-lg-8">
-          <img src="{{ asset($detail['image']) }}"
-               alt="{{ $detail['title'] }}"
-               class="w-100 rounded mb-4"
-               style="max-height: 440px; object-fit: cover;">
+      @if ($event)
+        <div class="row gy-5">
+          <div class="col-lg-8">
+            <img src="{{ $imageUrl }}"
+                 alt="{{ $event->title }}"
+                 class="w-100 rounded mb-4"
+                 style="max-height: 440px; object-fit: cover;">
 
-          <div class="d-flex flex-wrap gap-4 p-3 bg-light rounded mb-4 text-muted small">
-            <div><i class="far fa-calendar-alt primary me-1"></i> Tanggal: <strong>{{ $detail['date'] }}</strong></div>
-            <div><i class="far fa-clock primary me-1"></i> Waktu: <strong>{{ $detail['time'] }}</strong></div>
-            <div><i class="fas fa-map-marker-alt primary me-1"></i> Lokasi: <strong>{{ $detail['location'] }}</strong></div>
-            <div><i class="fas fa-users primary me-1"></i> Kuota: <strong>{{ $detail['quota'] }}</strong></div>
+            <div class="d-flex flex-wrap gap-4 p-3 bg-light rounded mb-4 text-muted small">
+              <div><i class="far fa-calendar-alt primary me-1"></i> Tanggal: <strong>{{ $event->event_date ? \Carbon\Carbon::parse($event->event_date)->translatedFormat('d F Y') : 'Segera' }}</strong></div>
+              <div><i class="fas fa-map-marker-alt primary me-1"></i> Lokasi: <strong>{{ $event->location ?? 'Indonesia' }}</strong></div>
+              <div><i class="fas fa-users primary me-1"></i> Target Relawan: <strong>{{ $event->target_volunteers ?? 0 }} Peserta</strong></div>
+              <div><i class="fas fa-info-circle primary me-1"></i> Status: <strong class="text-uppercase">{{ $event->status }}</strong></div>
+            </div>
+
+            <h2 class="mb-3">{{ $event->title }}</h2>
+            <div class="text-muted leading-relaxed mb-4" style="white-space: pre-line;">{{ $event->description }}</div>
           </div>
 
-          <h2 class="mb-3">{{ $detail['title'] }}</h2>
-          <p class="text-muted leading-relaxed mb-4">{{ $detail['description'] }}</p>
+          <!-- Sidebar Registration & Other Events -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 bg-light mb-4">
+              <h4 class="blue mb-3 pb-2 border-bottom">Daftar Sebagai Peserta</h4>
+              <p class="small text-muted mb-4">Pendaftaran terbuka untuk umum dan tidak dipungut biaya apapun (Gratis). Hubungi kami atau daftar melalui halaman relawan.</p>
 
-          <h4 class="mb-3">Jadwal Susunan Acara (Rundown):</h4>
-          <div class="table-responsive mb-4">
-            <table class="table table-bordered">
-              <thead class="table-light">
-                <tr>
-                  <th style="width: 160px;">Waktu</th>
-                  <th>Agenda Kegiatan</th>
-                  <th>Keterangan</th>
-                </tr>
-              </thead>
-              <tbody>
-                @foreach ($detail['rundown'] as $item)
-                  <tr>
-                    <td>{{ $item['time'] }}</td>
-                    <td>{{ $item['agenda'] }}</td>
-                    <td>{{ $item['note'] }}</td>
-                  </tr>
-                @endforeach
-              </tbody>
-            </table>
-          </div>
-        </div>
+              <a href="{{ route('contact') }}" class="btn btn-primary w-100 py-2 fw-bold text-decoration-none mb-2">
+                Konfirmasi Kehadiran / Daftar <i class="fas fa-arrow-right ms-1"></i>
+              </a>
+              <a href="{{ route('donate') }}" class="btn btn-outline-primary w-100 py-2 fw-semibold text-decoration-none">
+                Dukung dengan Donasi
+              </a>
+            </div>
 
-        <!-- Sidebar Registration -->
-        <div class="col-lg-4">
-          <div class="card border-0 shadow-sm p-4 bg-light">
-            <h4 class="blue mb-3 pb-2 border-bottom">Daftar Sebagai Peserta</h4>
-            <p class="small text-muted mb-4">Pendaftaran terbuka untuk umum dan tidak dipungut biaya apapun (Gratis). Silakan isi formulir pendaftaran melalui Google Form.</p>
-
-            <a href="{{ $detail['form_url'] }}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn btn-primary w-100 py-2 fw-bold text-decoration-none">
-              Daftar via Google Form <i class="fas fa-external-link-alt ms-1"></i>
-            </a>
+            @if ($upcomingEvents->isNotEmpty())
+              <div class="card border-0 shadow-sm p-4 bg-white">
+                <h5 class="blue mb-3 pb-2 border-bottom">Kegiatan Lainnya</h5>
+                <div class="d-grid gap-3">
+                  @foreach ($upcomingEvents as $other)
+                    <a href="{{ route('events.slug', $other->slug) }}" class="text-decoration-none border-bottom pb-2">
+                      <div class="fw-semibold text-dark small">{{ $other->title }}</div>
+                      <div class="text-muted" style="font-size: 12px;">
+                        <i class="far fa-calendar-alt primary me-1"></i>
+                        {{ $other->event_date ? \Carbon\Carbon::parse($other->event_date)->translatedFormat('d M Y') : 'Segera' }}
+                        &bull; {{ $other->location ?? 'Indonesia' }}
+                      </div>
+                    </a>
+                  @endforeach
+                </div>
+              </div>
+            @endif
           </div>
         </div>
-      </div>
+      @else
+        <div class="text-center py-5">
+          <h4>Belum ada data kegiatan sosial.</h4>
+          <a href="{{ route('events.index') }}" class="btn btn-primary mt-3">Kembali ke Daftar Kegiatan</a>
+        </div>
+      @endif
     </div>
   </section>
   <!-- Event Detail Section End -->

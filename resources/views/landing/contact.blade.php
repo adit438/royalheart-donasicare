@@ -53,8 +53,8 @@
               <i class="far fa-envelope-open fa-3x primary"></i>
             </div>
             <h4 class="blue mb-2">Email Resmi</h4>
-            <p class="text-muted mb-1">needhelp@royalheart.com</p>
-            <p class="text-muted mb-0">info@royalheart.org</p>
+            <p class="text-muted mb-1">needhelp@DonasiCare.com</p>
+            <p class="text-muted mb-0">info@DonasiCare.org</p>
           </div>
         </div>
       </div>

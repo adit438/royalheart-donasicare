@@ -30,9 +30,9 @@
           </div>
           <div class="col-lg-6">
             <div class="about-right mb-0 ms-lg-2 text-center text-lg-start">
-              <span class="blue playfair fw-bold h4">About RoyalHeart</span>
+              <span class="blue playfair fw-bold h4">About DonasiCare</span>
               <h2 class="mb-3 mt-1">Dedicated to Bringing Hope, Health & Education</h2>
-              <p class="mb-3 text-muted">RoyalHeart didirikan dengan tekad untuk menjangkau setiap jiwa yang membutuhkan bantuan kemanusiaan. Kami bergerak di bidang penyediaan pangan, air bersih, fasilitas kesehatan, serta akses pendidikan bagi anak-anak di daerah prasejahtera.</p>
+              <p class="mb-3 text-muted">DonasiCare didirikan dengan tekad untuk menjangkau setiap jiwa yang membutuhkan bantuan kemanusiaan. Kami bergerak di bidang penyediaan pangan, air bersih, fasilitas kesehatan, serta akses pendidikan bagi anak-anak di daerah prasejahtera.</p>
               <p class="mb-4 text-muted">Dengan transparansi penuh dan integritas tinggi, setiap rupiah donasi Anda disalurkan secara langsung untuk program pemberdayaan masyarakat dan tanggap darurat bencana.</p>
               <div class="row gy-3 mb-4 text-start">
                 <div class="col-sm-6">
@@ -151,4 +151,39 @@
     </div>
   </section>
   <!-- Stats Section End -->
+
+  <!-- Team Section Start -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="blue playfair fw-bold h4">Tim Pengembang</span>
+        <h2 class="mt-2 mb-2">Kelompok 6</h2>
+        <p class="text-muted mx-auto mb-0" style="max-width: 600px;">Platform penggalangan dana kemanusiaan DonasiCare dikembangkan dan dikelola oleh tim Kelompok 6.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        @php
+          $teamMembers = [
+            ['name' => 'Adi Kurniawan', 'role' => 'Anggota Kelompok 6', 'initial' => 'AK'],
+            ['name' => 'Aditya Rizki Maulana Zacky', 'role' => 'Anggota Kelompok 6', 'initial' => 'AR'],
+            ['name' => 'Prudenta Fajar Octora', 'role' => 'Anggota Kelompok 6', 'initial' => 'PF'],
+          ];
+        @endphp
+
+        @foreach ($teamMembers as $member)
+          <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-sm rounded-3 p-4 text-center h-100 bg-light">
+              <div class="mx-auto mb-3 rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-4"
+                   style="width: 72px; height: 72px;">
+                {{ $member['initial'] }}
+              </div>
+              <h5 class="fw-bold blue mb-1">{{ $member['name'] }}</h5>
+              <span class="text-muted small">{{ $member['role'] }}</span>
+            </div>
+          </div>
+        @endforeach
+      </div>
+    </div>
+  </section>
+  <!-- Team Section End -->
 @endsection

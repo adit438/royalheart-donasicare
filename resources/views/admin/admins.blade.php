@@ -67,7 +67,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center">
-                                    <img src="{{ asset($u->avatar ?? 'admin/images/avatars/01.png') }}" class="rounded-circle me-3" width="38" height="38" alt="">
+                                    <img src="{{ $u->avatar_url }}" class="rounded-circle me-3" width="38" height="38" alt="{{ $u->name }}">
                                     <div>
                                         <h6 class="mb-0 font-14 fw-bold">{{ $u->name }}</h6>
                                         <span class="text-secondary font-12">{{ $u->role === 'superadmin' ? 'Pemilik Sistem' : 'Staf Pengelola' }}</span>
