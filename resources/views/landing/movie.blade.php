@@ -14,7 +14,7 @@
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
                     <div class="ratio ratio-16x9">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Inspiratif" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/SJH3HIYKikQ?si=WyB8mJheFZaHovQc" title="Penyaluran Air Bersih untuk Wilayah Pelosok" allowfullscreen></iframe>
                     </div>
                     <div class="card-body p-4">
                         <h4 class="card-title fw-bold">Penyaluran Air Bersih untuk Wilayah Pelosok</h4>
@@ -26,7 +26,7 @@
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
                     <div class="ratio ratio-16x9">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Inspiratif" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/cLapCN0MPQM?si=UTDYwtYzEK-Hy4ki" title="Beasiswa Pendidikan Anak Bangsa" allowfullscreen></iframe>
                     </div>
                     <div class="card-body p-4">
                         <h4 class="card-title fw-bold">Beasiswa Pendidikan Anak Bangsa</h4>

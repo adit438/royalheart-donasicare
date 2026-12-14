@@ -2,14 +2,19 @@
 
 @section('content')
 <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-    <div class="breadcrumb-title pe-3">Verifikasi Pembayaran</div>
+    <div class="breadcrumb-title pe-3">Transaksi Midtrans</div>
     <div class="ps-3">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0 p-0">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="bx bx-home-alt"></i></a></li>
-                <li class="breadcrumb-item active" aria-current="page">Verifikasi Bukti Donasi</li>
+                <li class="breadcrumb-item active" aria-current="page">Monitoring Pembayaran Midtrans</li>
             </ol>
         </nav>
+    </div>
+    <div class="ms-auto">
+        <span class="badge {{ $isProduction ? 'bg-success' : 'bg-warning text-dark' }} px-3 py-2">
+            {{ $isProduction ? 'Midtrans Production Aktif' : 'Midtrans Sandbox Aktif' }}
+        </span>
     </div>
 </div>
 
@@ -27,104 +32,157 @@
 </div>
 @endif
 
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+    <div class="col">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="mb-1 text-secondary font-13">Lunas (Settlement)</p>
+                    <h4 class="mb-0 fw-bold text-success">{{ $totalSettlement }}</h4>
+                </div>
+                <span class="badge bg-success-subtle text-success p-3 rounded-circle"><i class="bi bi-check2-circle fs-5"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="mb-1 text-secondary font-13">Menunggu Pembayaran (Pending)</p>
+                    <h4 class="mb-0 fw-bold text-warning">{{ $totalPending }}</h4>
+                </div>
+                <span class="badge bg-warning-subtle text-warning p-3 rounded-circle"><i class="bi bi-hourglass-split fs-5"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="mb-1 text-secondary font-13">Expired / Gagal</p>
+                    <h4 class="mb-0 fw-bold text-danger">{{ $totalFailed }}</h4>
+                </div>
+                <span class="badge bg-danger-subtle text-danger p-3 rounded-circle"><i class="bi bi-x-circle fs-5"></i></span>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="card shadow-sm border-0">
     <div class="card-body">
-        <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
             <div>
-                <h5 class="mb-0 fw-bold">Menunggu Verifikasi Pembayaran</h5>
-                <p class="mb-0 text-secondary font-13">Periksa bukti transfer dan lakukan konfirmasi donasi yang masuk</p>
+                <h5 class="mb-0 fw-bold">Monitoring Pembayaran Otomatis Midtrans</h5>
+                <p class="mb-0 text-secondary font-13">Pembayaran diverifikasi otomatis oleh Midtrans dan resi dikirim langsung ke email donatur</p>
             </div>
-            <span class="badge bg-danger rounded-pill px-3 py-2 font-13">{{ $pendingDonations->total() }} Donasi Tertunda</span>
+            <form method="GET" action="{{ route('admin.payments.verification') }}" class="d-flex flex-wrap gap-2">
+                <select name="status" class="form-select form-select-sm" style="width: 170px;" onchange="this.form.submit()">
+                    <option value="">Semua Status</option>
+                    <option value="verified" {{ request('status') === 'verified' ? 'selected' : '' }}>Lunas (Settlement)</option>
+                    <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
+                    <option value="rejected" {{ request('status') === 'rejected' ? 'selected' : '' }}>Expired / Gagal</option>
+                </select>
+                <div class="input-group input-group-sm" style="width: 240px;">
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Cari order ID / resi / donatur...">
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+                </div>
+            </form>
         </div>
 
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 font-14">
                 <thead class="table-light">
                     <tr>
-                        <th>Kode</th>
+                        <th>Order ID / Resi</th>
                         <th>Donatur</th>
                         <th>Kampanye</th>
                         <th>Nominal</th>
-                        <th>Metode</th>
-                        <th>Bukti Transfer</th>
-                        <th>Tanggal Masuk</th>
-                        <th class="text-center">Aksi Verifikasi</th>
+                        <th>Channel Midtrans</th>
+                        <th>Status Midtrans</th>
+                        <th>Email Resi</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($pendingDonations as $p)
                         <tr>
-                            <td><strong class="text-primary">{{ $p->donation_code }}</strong></td>
+                            <td>
+                                <strong class="text-primary d-block">{{ $p->midtrans_order_id ?? $p->donation_code }}</strong>
+                                @if($p->receipt_number)
+                                    <span class="badge bg-light text-dark border font-11">{{ $p->receipt_number }}</span>
+                                @endif
+                            </td>
                             <td>
                                 <div>
                                     <h6 class="mb-0 font-14">{{ $p->donor_name }}</h6>
-                                    <span class="text-secondary font-12">{{ $p->donor_phone ?? $p->donor_email ?? '-' }}</span>
+                                    <span class="text-secondary font-12">{{ $p->donor_email ?? $p->donor_phone ?? '-' }}</span>
                                 </div>
                             </td>
                             <td>
-                                <span class="d-inline-block text-truncate" style="max-width: 200px;">
+                                <span class="d-inline-block text-truncate" style="max-width: 180px;">
                                     {{ $p->campaign->title ?? 'Donasi Umum' }}
                                 </span>
                             </td>
-                            <td class="fw-bold text-success font-15">Rp {{ number_format($p->amount, 0, ',', '.') }}</td>
-                            <td><span class="badge bg-light text-dark border">{{ $p->payment_method }}</span></td>
+                            <td class="fw-bold text-success font-15">Rp {{ number_format((float) $p->amount, 0, ',', '.') }}</td>
                             <td>
-                                @if($p->payment_proof)
-                                    <a href="{{ asset($p->payment_proof) }}" target="_blank" class="btn btn-sm btn-outline-info rounded-5">
-                                        <i class="bi bi-file-earmark-image me-1"></i>Lihat Bukti
-                                    </a>
+                                <span class="badge bg-light text-dark border">{{ $p->payment_channel ?? $p->payment_method }}</span>
+                            </td>
+                            <td>
+                                @if($p->status === 'verified')
+                                    <span class="badge bg-success">Settlement / Lunas</span>
+                                @elseif($p->status === 'pending')
+                                    <span class="badge bg-warning text-dark">Pending</span>
                                 @else
-                                    <span class="text-muted font-12">Tanpa Bukti</span>
+                                    <span class="badge bg-danger">{{ strtoupper($p->midtrans_transaction_status ?? 'Expired') }}</span>
                                 @endif
                             </td>
-                            <td class="font-12 text-secondary">{{ $p->created_at->diffForHumans() }}</td>
+                            <td>
+                                @if($p->receipt_sent_at)
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                        <i class="bi bi-envelope-check me-1"></i>Terkirim
+                                    </span>
+                                @else
+                                    <span class="text-muted font-12">Belum dikirim</span>
+                                @endif
+                            </td>
                             <td class="text-center">
-                                <div class="d-flex justify-content-center gap-2">
-                                    <form action="{{ route('admin.payments.verify', $p->id) }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="action" value="verify">
-                                        <button type="submit" class="btn btn-success btn-sm rounded-5 px-3">
-                                            <i class="bi bi-check-lg me-1"></i>Terima
-                                        </button>
-                                    </form>
-
-                                    <button type="button" class="btn btn-outline-danger btn-sm rounded-5" data-bs-toggle="modal" data-bs-target="#rejectModal{{ $p->id }}">
-                                        <i class="bi bi-x-lg me-1"></i>Tolak
-                                    </button>
+                                <div class="d-flex justify-content-center flex-wrap gap-1">
+                                    @if($p->status === 'verified')
+                                        <a href="{{ route('donate.receipt', $p->donation_code) }}" target="_blank" class="btn btn-outline-primary btn-sm rounded-5">
+                                            <i class="bi bi-receipt me-1"></i>Lihat Resi
+                                        </a>
+                                        <form action="{{ route('admin.payments.resend-receipt', $p->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-success btn-sm rounded-5" title="Kirim ulang nota/resi ke email donatur">
+                                                <i class="bi bi-envelope me-1"></i>Kirim Ulang Resi
+                                            </button>
+                                        </form>
+                                    @elseif($p->status === 'pending')
+                                        <form action="{{ route('admin.payments.verify', $p->id) }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="action" value="verify">
+                                            <button type="submit" class="btn btn-primary btn-sm rounded-5 px-3">
+                                                <i class="bi bi-arrow-repeat me-1"></i>Cek Status Midtrans
+                                            </button>
+                                        </form>
+                                        <form action="{{ route('admin.payments.verify', $p->id) }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="action" value="reject">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-5">
+                                                <i class="bi bi-x-lg me-1"></i>Expire
+                                            </button>
+                                        </form>
+                                    @else
+                                        <span class="text-muted font-12">-</span>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
-
-                        <div class="modal fade" id="rejectModal{{ $p->id }}" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <form action="{{ route('admin.payments.verify', $p->id) }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="action" value="reject">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title fw-bold">Tolak Donasi {{ $p->donation_code }}</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p class="font-14 text-secondary">Apakah Anda yakin ingin menolak donasi sebesar <strong>Rp {{ number_format($p->amount, 0, ',', '.') }}</strong> dari <strong>{{ $p->donor_name }}</strong>?</p>
-                                            <div class="mb-3">
-                                                <label class="form-label font-13 fw-semibold">Alasan Penolakan</label>
-                                                <textarea name="reason" class="form-control" rows="3" placeholder="Contoh: Bukti transfer buram / nominal tidak sesuai / dana tidak masuk..." required></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-                                            <button type="submit" class="btn btn-danger btn-sm">Konfirmasi Tolak</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
                     @empty
                         <tr>
                             <td colspan="8" class="text-center py-5 text-secondary">
-                                <i class="bi bi-check2-circle text-success font-40 d-block mb-2"></i>
-                                Semua pembayaran telah selesai diverifikasi! Tidak ada antrean donasi tertunda.
+                                <i class="bi bi-credit-card text-primary font-40 d-block mb-2"></i>
+                                Belum ada transaksi pembayaran Midtrans yang sesuai filter.
                             </td>
                         </tr>
                     @endforelse
@@ -133,7 +191,7 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center mt-3">
-            <span class="font-13 text-secondary">Menampilkan {{ $pendingDonations->firstItem() ?? 0 }} - {{ $pendingDonations->lastItem() ?? 0 }} dari {{ $pendingDonations->total() }} data</span>
+            <span class="font-13 text-secondary">Menampilkan {{ $pendingDonations->firstItem() ?? 0 }} - {{ $pendingDonations->lastItem() ?? 0 }} dari {{ $pendingDonations->total() }} transaksi</span>
             {{ $pendingDonations->links('pagination::bootstrap-5') }}
         </div>
     </div>

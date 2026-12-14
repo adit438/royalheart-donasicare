@@ -3,30 +3,55 @@
   <!-- Banner Section Start -->
   <section class="banner overflow-hidden p-0">
     <div class="banner-slider">
-      <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/children-left-alone-after-hostilities-2021-09-24-02-51-49-utc.jpg') }}');">
-        <div class="overlay"></div>
-        <div class="slide-info white position-absolute start-50 translate-middle text-center">
-          <h1 class="white mb-4">Pendidikan Berkualitas Penuh Kasih & Kepedulian</h1>
-          <p class="mb-5">Bersama DonasiCare, wujudkan masa depan cerah bagi anak-anak Indonesia yang membutuhkan akses pendidikan layak dan fasilitas belajar yang memadai.</p>
-          <a href="{{ route('donate') }}" class="btn-primary">Donasi Sekarang</a>
+      @if(isset($featuredCampaigns) && $featuredCampaigns->count() > 0)
+        @foreach($featuredCampaigns->take(3) as $campaign)
+          @php
+            $bannerImg = $campaign->banner_image;
+            if ($bannerImg && \Illuminate\Support\Str::startsWith($bannerImg, ['http://', 'https://'])) {
+              $slideBg = $bannerImg;
+            } elseif ($bannerImg && \Illuminate\Support\Str::startsWith($bannerImg, 'campaigns/')) {
+              $slideBg = asset('storage/' . $bannerImg);
+            } elseif ($bannerImg) {
+              $slideBg = asset($bannerImg);
+            } else {
+              $slideBg = asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg');
+            }
+          @endphp
+          <div class="slide position-relative" style="background-image: url('{{ $slideBg }}'); background-size: cover; background-position: center;">
+            <div class="overlay"></div>
+            <div class="slide-info white position-absolute start-50 translate-middle text-center">
+              <h1 class="white mb-4">{{ $campaign->title }}</h1>
+              <p class="mb-5">{{ Str::limit($campaign->short_description ?: $campaign->description, 150) }}</p>
+              <a href="{{ route('donate', ['campaign' => $campaign->id]) }}" class="btn-primary">Donasi Sekarang</a>
+            </div>
+          </div>
+        @endforeach
+      @else
+        <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/children-left-alone-after-hostilities-2021-09-24-02-51-49-utc.jpg') }}'); background-size: cover; background-position: center;">
+          <div class="overlay"></div>
+          <div class="slide-info white position-absolute start-50 translate-middle text-center">
+            <h1 class="white mb-4">Pendidikan Berkualitas Penuh Kasih & Kepedulian</h1>
+            <p class="mb-5">Bersama DonasiCare, wujudkan masa depan cerah bagi anak-anak Indonesia yang membutuhkan akses pendidikan layak dan fasilitas belajar yang memadai.</p>
+            <a href="{{ route('donate') }}" class="btn-primary">Donasi Sekarang</a>
+          </div>
         </div>
-      </div>
-      <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/indian-child-2021-09-03-12-46-58-utc.jpg') }}');">
-        <div class="overlay"></div>
-        <div class="slide-info white position-absolute start-50 translate-middle text-center">
-          <h1 class="white mb-4">Membantu Sesama yang Membutuhkan di Seluruh Penjuru</h1>
-          <p class="mb-5">Setiap uluran tangan Anda adalah secercah harapan bagi saudara-saudara kita yang berjuang melawan kemiskinan dan kesulitan hidup.</p>
-          <a href="{{ route('about') }}" class="btn-primary">Pelajari Lebih Lanjut</a>
+        <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/indian-child-2021-09-03-12-46-58-utc.jpg') }}'); background-size: cover; background-position: center;">
+          <div class="overlay"></div>
+          <div class="slide-info white position-absolute start-50 translate-middle text-center">
+            <h1 class="white mb-4">Membantu Sesama yang Membutuhkan di Seluruh Penjuru</h1>
+            <p class="mb-5">Setiap uluran tangan Anda adalah secercah harapan bagi saudara-saudara kita yang berjuang melawan kemiskinan dan kesulitan hidup.</p>
+            <a href="{{ route('about') }}" class="btn-primary">Pelajari Lebih Lanjut</a>
+          </div>
         </div>
-      </div>
-      <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}');">
-        <div class="overlay"></div>
-        <div class="slide-info white position-absolute start-50 translate-middle text-center">
-          <h1 class="white mb-4">Uluran Tangan Kebaikan Bersama DonasiCare</h1>
-          <p class="mb-5">Salurkan kepedulian Anda secara aman, transparan, dan terpercaya melalui berbagai program bantuan sosial dan kemanusiaan.</p>
-          <a href="{{ route('causes.index') }}" class="btn-primary">Lihat Program</a>
+        <div class="slide position-relative" style="background-image: url('{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}'); background-size: cover; background-position: center;">
+          <div class="overlay"></div>
+          <div class="slide-info white position-absolute start-50 translate-middle text-center">
+            <h1 class="white mb-4">Uluran Tangan Kebaikan Bersama DonasiCare</h1>
+            <p class="mb-5">Salurkan kepedulian Anda secara aman, transparan, dan terpercaya melalui berbagai program bantuan sosial dan kemanusiaan.</p>
+            <a href="{{ route('causes.index') }}" class="btn-primary">Lihat Program</a>
+          </div>
         </div>
-      </div>
+      @endif
     </div>
   </section>
   <!-- Banner Section End -->
@@ -38,7 +63,7 @@
         <div class="row align-items-center gx-lg-5 gy-5">
           <div class="col-lg-6">
             <div class="about-left position-relative">
-              <img src="{{ asset('landing/images/banner.jpeg') }}" alt="about-image" class="w-100">
+              <img src="{{ asset('landing/images/banner.jpeg') }}" alt="about-image" class="w-100 rounded-3" style="height: 440px; object-fit: cover;">
               <div class="exp-box playfair border border-5 border-white bg-secondary white h3 mb-0 fw-bold position-absolute text-center text-md-start">
                 <span>Pengabdian <span class="d-block"> Nyata</span></span>
               </div>
@@ -176,7 +201,7 @@
                       </div>
                       <div class="donation-info">
                         <span class="playfair blue fw-bold">{{ $campaign->category->name ?? 'Sosial' }}</span>
-                        <h4 class="my-2"><a href="{{ route('causes.detail') }}?id={{ $campaign->id }}" class="primary">{{ Str::limit($campaign->title, 48) }}</a></h4>
+                        <h4 class="my-2"><a href="{{ route('causes.slug', $campaign->slug) }}" class="primary">{{ Str::limit($campaign->title, 48) }}</a></h4>
                         <p class="mb-0 small text-muted">{{ Str::limit($campaign->description, 90) }}</p>
                       </div>
                     </div>
@@ -185,18 +210,18 @@
                         <div class="progress bg-darkgreen position-relative overflow-visible" role="progressbar" style="height: 12px">
                           <div class="progress-bar rounded-start-2 bg-green position-relative overflow-visible" style="width: {{ $progress }}%">
                             <div class="percentage-wrapper position-absolute p-1 px-2 bg-green white d-flex align-items-center">
-                              <span class="progress-num small">{{ $progress }}%</span>
+                              <span class="progress-num small" data-val="{{ $progress }}">{{ $progress }}%</span>
                             </div>
                           </div>
                         </div>
                       </div> 
                       <ul class="d-flex justify-content-between list-unstyled secondary mb-3 flex-wrap small">
-                        <li><span class="fw-bold">Rp {{ number_format($campaign->current_amount, 0, ',', '.') }}</span> Terkumpul</li>
-                        <li>Target: <span class="fw-bold">Rp {{ number_format($campaign->target_amount, 0, ',', '.') }}</span></li>
+                        <li><span class="fw-bold">Rp {{ number_format((float) $campaign->collected_amount, 0, ',', '.') }}</span> Terkumpul</li>
+                        <li>Target: <span class="fw-bold">Rp {{ number_format((float) $campaign->target_amount, 0, ',', '.') }}</span></li>
                       </ul>
                       <ul class="d-flex flex-wrap gap-2 list-unstyled secondary mb-0">
-                        <li><a href="{{ route('donate') }}?campaign_id={{ $campaign->id }}" class="btn-primary py-2 px-3 small">Donasi Sekarang</a></li>
-                        <li><a href="{{ route('causes.detail') }}?id={{ $campaign->id }}" class="btn-secondary py-2 px-3 small">Detail</a></li>
+                        <li><a href="{{ route('donate', ['campaign' => $campaign->id]) }}" class="btn-primary py-2 px-3 small">Donasi Sekarang</a></li>
+                        <li><a href="{{ route('causes.slug', $campaign->slug) }}" class="btn-secondary py-2 px-3 small">Detail</a></li>
                       </ul>
                     </div>
                   </div>
@@ -206,7 +231,7 @@
               <div class="col-lg-4 col-md-6">
                 <div class="donation-box p-3 border boder-1 border-light bg-white">
                   <div class="donation-image mb-3">
-                    <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="donation image" class="w-100">
+                    <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="donation image" class="w-100 object-fit-cover rounded-2" style="height: 220px;">
                   </div>
                   <div class="donation-info">
                     <span class="playfair blue fw-bold">Sosial</span>
@@ -235,7 +260,7 @@
               <div class="col-lg-4 col-md-6">
                 <div class="donation-box p-3 border boder-1 border-light bg-white">
                   <div class="donation-image mb-3">
-                    <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-portrat-of-romani-schoolgirl-looking-at-the-camera-younger-siblings_t20_JJYomO.jpg') }}" alt="donation image" class="w-100">
+                    <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-portrat-of-romani-schoolgirl-looking-at-the-camera-younger-siblings_t20_JJYomO.jpg') }}" alt="donation image" class="w-100 object-fit-cover rounded-2" style="height: 220px;">
                   </div>
                   <div class="donation-info">
                     <span class="playfair blue fw-bold">Pendidikan</span>
@@ -264,7 +289,7 @@
               <div class="col-lg-4">
                 <div class="donation-box p-3 border boder-1 border-light bg-white">
                   <div class="donation-image mb-3">
-                    <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}" alt="donation image" class="w-100">
+                    <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}" alt="donation image" class="w-100 object-fit-cover rounded-2" style="height: 220px;">
                   </div>
                   <div class="donation-info">
                     <span class="playfair blue fw-bold">Air Bersih</span>
@@ -327,7 +352,7 @@
                         <img src="{{ asset('landing/images/save-money.png') }}" alt="save-money">
                       </div>
                       <div class="stat-info">
-                        <span class="h1 fw-bold playfair primary">Rp {{ isset($totalCollected) && $totalCollected > 0 ? number_format($totalCollected / 1000000, 1) . ' Jt' : '2.5 M+' }}</span>
+                        <span class="h1 fw-bold playfair primary">Rp {{ isset($totalCollected) && $totalCollected > 0 ? ($totalCollected >= 1000000 ? number_format($totalCollected / 1000000, 1) . ' Jt' : number_format($totalCollected, 0, ',', '.')) : '0' }}</span>
                         <p class="h5 mb-0 mt-2">Donasi Tersalurkan</p>
                       </div>
                     </div>
@@ -419,7 +444,7 @@
               @foreach($upcomingEvents as $event)
                 <div class="col-md-6">
                   <div class="event-box bg-white p-4 rounded-3 shadow-sm h-100">
-                    <h4><a href="{{ route('events.detail') }}?id={{ $event->id }}" class="primary">{{ $event->title }}</a></h4>
+                    <h4><a href="{{ route('events.slug', $event->slug) }}" class="primary">{{ $event->title }}</a></h4>
                     <p class="mb-3 mt-2 text-muted small"><i class="far fa-calendar me-1"></i> {{ $event->event_date ? date('d M Y', strtotime($event->event_date)) : 'Segera' }} &bull; <i class="fas fa-map-marker-alt ms-2 me-1"></i> {{ $event->location ?? 'Indonesia' }}</p>
                     <p class="mb-0 clip text-secondary">{{ Str::limit($event->description, 140) }}</p>
                   </div>
@@ -493,7 +518,7 @@
         <div class="row gx-lg-5 gy-5 gy-lg-0">
           <div class="col-lg-6 order-2 order-lg-1">
             <div class="faq-left">
-              <img src="{{ asset('landing/images/faq.jpg') }}" alt="volunteer-girl" class="w-100">
+              <img src="{{ asset('landing/images/faqq.jpg') }}" alt="volunteer-girl" class="w-100 rounded-3" style="height: 480px; object-fit: cover;">
             </div>
           </div>
           <div class="col-lg-6 order-1 order-lg-2 m-0">
@@ -577,7 +602,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/profil1.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/aisyahputri.jpg') }}" alt="Aisyah Putri" class="w-100" style="height: 320px; object-fit: cover; object-position: top;">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -589,7 +614,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/profil2.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/budipratama.jpg') }}" alt="Budi Pratama" class="w-100" style="height: 320px; object-fit: cover; object-position: top;">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -601,7 +626,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/profil3.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/citrakirana.jpg') }}" alt="Citra Kirana" class="w-100" style="height: 320px; object-fit: cover; object-position: top;">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -613,7 +638,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="volunteer-box position-relative overflow-hidden">
                 <div class="volunteer-img">
-                  <img src="{{ asset('landing/images/profil4.jpg') }}" alt="volunteer img" class="w-100">
+                  <img src="{{ asset('landing/images/dianrahayu.jpg') }}" alt="Dian Rahayu" class="w-100" style="height: 320px; object-fit: cover; object-position: top;">
                 </div>
                 <div class="overlay"></div>
                 <div class="volunteer-info text-center position-absolute start-50 translate-middle">
@@ -630,40 +655,40 @@
   <!-- volunteer Section End -->
 
   <!-- Donate Section Starts -->
-  <section class="donate bg-grey pb-0 position-relative z-1">
+  <section class="donate bg-grey py-5 position-relative z-1">
     <div class="container">
       <div class="donate-inner">
-        <div class="row gx-lg-5 gy-5">
+        <div class="row align-items-center gx-lg-5 gy-4">
           <div class="col-lg-7">
             <div class="donate-left text-center text-lg-start">
               <span class="h4 fw-bold playfair blue">Salurkan Donasi</span>
               <h2 class="mt-1 mb-3">Berikan Uluran Tangan untuk Mereka yang Membutuhkan</h2>
-              <p class="mb-5">Kebaikan kecil yang Anda berikan hari ini dapat mengubah takdir hidup dan mengukir senyuman indah di wajah mereka.</p>
+              <p class="mb-4">Kebaikan kecil yang Anda berikan hari ini dapat mengubah takdir hidup dan mengukir senyuman indah di wajah mereka.</p>
               <p class="secondary mb-4"><span class="fw-bold">Butuh bantuan atau pertanyaan seputar donasi?</span><span class="d-block">Hubungi kami: +62 812-3456-7890</span></p>
               <div class="donate-type text-center">
-                <div class="row g-1">
+                <div class="row g-2">
                   <div class="col-md-3 col-6">
-                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 bg-white">
-                        <img src="{{ asset('landing/images/burger.png') }}" alt="burger icon" class="mb-2">
-                        <span class="h4 playfair fw-bold text trasnsition d-block">Pangan</span>
+                    <a href="{{ route('donate') }}" class="donation-type-box d-flex flex-column align-items-center justify-content-center h-100 p-3 bg-white rounded-2 shadow-sm">
+                        <img src="{{ asset('landing/images/burger.png') }}" alt="burger icon" class="mb-2" style="width: 44px; height: 44px; object-fit: contain;">
+                        <span class="h5 playfair fw-bold text trasnsition d-block mb-0">Pangan</span>
                     </a>
                   </div>
                   <div class="col-md-3 col-6">
-                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 pb-md-5 bg-secondary">
-                        <img src="{{ asset('landing/images/heart.png') }}" alt="heart icon" class="mb-2">
-                        <span class="h4 playfair fw-bold primary trasnsition d-block">Hunian</span>
+                    <a href="{{ route('donate') }}" class="donation-type-box d-flex flex-column align-items-center justify-content-center h-100 p-3 bg-secondary rounded-2 shadow-sm">
+                        <img src="{{ asset('landing/images/heart.png') }}" alt="heart icon" class="mb-2" style="width: 44px; height: 44px; object-fit: contain;">
+                        <span class="h5 playfair fw-bold primary trasnsition d-block mb-0">Hunian</span>
                     </a>
                   </div>
                   <div class="col-md-3 col-6">
-                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 bg-white">
-                        <img src="{{ asset('landing/images/family.png') }}" alt="family icon" class="mb-2">
-                        <span class="h4 playfair fw-bold text trasnsition d-block">Keluarga</span>
+                    <a href="{{ route('donate') }}" class="donation-type-box d-flex flex-column align-items-center justify-content-center h-100 p-3 bg-white rounded-2 shadow-sm">
+                        <img src="{{ asset('landing/images/family.png') }}" alt="family icon" class="mb-2" style="width: 44px; height: 44px; object-fit: contain;">
+                        <span class="h5 playfair fw-bold text trasnsition d-block mb-0">Keluarga</span>
                     </a>
                   </div>
                   <div class="col-md-3 col-6">
-                    <a href="{{ route('donate') }}" class="donation-type-box d-block p-3 bg-white">
-                        <img src="{{ asset('landing/images/medicine.png') }}" alt="medicine icon" class="mb-2">
-                        <span class="h4 playfair fw-bold text trasnsition d-block">Medis</span>
+                    <a href="{{ route('donate') }}" class="donation-type-box d-flex flex-column align-items-center justify-content-center h-100 p-3 bg-white rounded-2 shadow-sm">
+                        <img src="{{ asset('landing/images/medicine.png') }}" alt="medicine icon" class="mb-2" style="width: 44px; height: 44px; object-fit: contain;">
+                        <span class="h5 playfair fw-bold text trasnsition d-block mb-0">Medis</span>
                     </a>
                   </div>
                 </div>
@@ -671,16 +696,17 @@
             </div>
           </div>
           <div class="col-lg-5">
-            <div class="donate-right text-center" style="margin-bottom: -96px;">
+            <div class="donate-right text-center">
               <div class="donation-form p-md-5 p-4 bg-primary white rounded-3 shadow">
                 <h2 class="white mb-2">Mulai Berdonasi</h2>
                 <p class="mb-4">Isi formulir ringkas di bawah untuk menyalurkan donasi Anda.</p>
                 <form action="{{ route('donate.store') }}" method="POST">
                   @csrf
+                  <input type="hidden" name="payment_method" value="Transfer Bank / Virtual Account">
                   <input type="text" name="donor_name" placeholder="Nama Lengkap" class="mb-3" required>
                   <input type="email" name="donor_email" placeholder="Alamat Email" class="mb-3" required>
                   <input type="number" name="amount" placeholder="Nominal Donasi (Rp)" class="mb-3" min="10000" required>
-                  <textarea name="notes" placeholder="Tuliskan Doa atau Harapan..." rows="3" class="mb-3"></textarea>
+                  <textarea name="message" placeholder="Tuliskan Doa atau Harapan..." rows="3" class="mb-3"></textarea>
                   <button type="submit" class="border-0 btn-secondary w-100 py-3 fw-bold">Donasi Sekarang</button>
                 </form>
               </div>
@@ -693,11 +719,11 @@
   <!-- Donate Section End -->
 
   <!-- Volunteer-banner2 Section Start -->
-  <section class="volunteer-banner2 overflow-hidden py-0 position-relative mt-5">
+  <section class="volunteer-banner2 overflow-hidden py-0 position-relative">
       <div class="volunteer-banner2-inner">
         <div class="row align-items-stretch gx-0">
           <div class="col-xl-5 col-lg-7 order-2 order-lg-1">
-            <div class="volunteer-banner2-left h-100">
+            <div class="volunteer-banner2-left h-100" style="min-height: 340px; max-height: 440px;">
               <img src="{{ asset('landing/images/bergabung.jpg') }}" alt="banner image" class="w-100 h-100 object-fit-cover">
             </div>
           </div>

@@ -1,6 +1,6 @@
 @extends('landing.layouts.app')
 
-@section('title', 'Buat Akun - RoyalHeart')
+@section('title', 'Buat Akun - DonasiCare')
 
 @section('content')
 <style>
@@ -44,7 +44,7 @@
     <div class="container">
         <div class="register-card">
             <h1 class="h4 fw-bold text-dark mb-1">Buat Akun Baru</h1>
-            <p class="text-muted small mb-4">Lengkapi data di bawah untuk bergabung bersama RoyalHeart.</p>
+            <p class="text-muted small mb-4">Lengkapi data di bawah. Kami akan mengirimkan kode PIN verifikasi ke email Anda melalui Resend.</p>
 
             @if ($errors->any())
                 <div class="alert alert-danger py-2 small">

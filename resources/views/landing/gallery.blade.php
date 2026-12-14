@@ -1,128 +1,60 @@
 @extends('landing.layouts.app')
 
 @section('content')
-<!-- Header Section End -->
-
   <!-- Breadcrumb Section Starts -->
-  <section class="breadcrumb position-relative mb-0">
+  <section class="breadcrumb position-relative d-flex align-items-center justify-content-center py-5">
     <div class="overlay"></div>
-    <div class="container text-center position-absolute top-50 start-50 translate-middle">
-      <div class="breadcrumb-inner">
-        <h2 class="white mb-0">Gallery</h2>
-      </div>
+    <div class="container position-relative z-1 text-center white">
+      <h1 class="white mb-2">Galeri Kegiatan</h1>
+      <ul class="list-unstyled d-flex justify-content-center gap-2 mb-0">
+        <li><a href="{{ route('home') }}" class="white">Beranda</a></li>
+        <li><span class="white">/</span></li>
+        <li class="primary active fw-bold">Galeri</li>
+      </ul>
     </div>
   </section>
   <!-- Breadcrumb Section Ends -->
 
   <!-- Gallery Section Starts -->
-  <section class="gallery-masonary">
+  <section class="gallery-masonary py-5 bg-light">
     <div class="container">
-      <div class="gallery-masonary-title text-center">
-        <span class="h4 fw-bold blue playfair">Our Gallery</span>
-        <h2 class="mt-1 mb-5 w-md-75 w-lg-50 m-auto">Images of recent work are highlighted</h2>
+      <div class="text-center mb-5">
+        <span class="h4 fw-bold blue playfair">Galeri Kami</span>
+        <h2 class="mt-1 mb-0">Dokumentasi Penyaluran Bantuan &amp; Aksi Sosial</h2>
       </div>
-      <div class="gallery-masonary-body">
-        <div id="animated-thumbnails" class="gallery-container">
-          <div class="row g-2" data-masonry='{"percentPosition": true }'>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">
-                  <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" class="img-fluid" alt="gallery img">
-                </a>
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/man-joining-volunteer-organization-2021-08-31-07-03-461-utc.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">
-                  <img src="{{ asset('landing/images/man-joining-volunteer-organization-2021-08-31-07-03-461-utc.jpg') }}" class="img-fluid" alt="gallery img">
-                </a>
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/cute-little-boy-and-girl-having-fun-together-and-playing-with-hurdled-basket-on-the-backyard-of-old_t20_B8gmZx.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">
-                  <img src="{{ asset('landing/images/cute-little-boy-and-girl-having-fun-together-and-playing-with-hurdled-basket-on-the-backyard-of-old_t20_B8gmZx.jpg') }}" class="img-fluid" alt="gallery img">
-                </a>
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/diverse-team-of-volunteers-2021-09-24-04-19-01-utc.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">
-                  <img src="{{ asset('landing/images/diverse-team-of-volunteers-2021-09-24-04-19-01-utc.jpg') }}" class="img-fluid"  alt="gallery img">
-                </a>  
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/group-of-indian-children-in-a-small-village-near-gwalior-in-the-madhya-pradesh-region-of-india_t20_bzPEbV.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">
-                  <img src="{{ asset('landing/images/group-of-indian-children-in-a-small-village-near-gwalior-in-the-madhya-pradesh-region-of-india_t20_bzPEbV.jpg') }}" class="img-fluid" alt="gallery img">
-                </a>  
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/indian-child-2021-09-03-12-46-58-utc.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">               
-                  <img src="{{ asset('landing/images/indian-child-2021-09-03-12-46-58-utc.jpg') }}" class="img-fluid" alt="gallery img">
-                </a>
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <a href="{{ asset('landing/images/people-donating-clothing-to-charity-collection-in-2021-08-26-16-13-29-utc.jpg') }}" data-lightbox="gallery" class="image-wrapper position-relative">               
-                  <img src="{{ asset('landing/images/people-donating-clothing-to-charity-collection-in-2021-08-26-16-13-29-utc.jpg') }}" class="img-fluid" alt="gallery img">
-                </a>  
+
+      @php
+        $galleryImages = [
+          ['src' => 'landing/images/programpendidikananak.jpg', 'title' => 'Program Pendidikan Anak'],
+          ['src' => 'landing/images/pantiasuhan-bunda-serayu.jpg', 'title' => 'Santunan Panti Asuhan'],
+          ['src' => 'landing/images/relawan.jpeg', 'title' => 'Aksi Relawan Lapangan'],
+          ['src' => 'landing/images/donation.jpeg', 'title' => 'Penyaluran Donasi Kemanusiaan'],
+          ['src' => 'landing/images/bergabung.jpg', 'title' => 'Tim Relawan DonasiCare'],
+          ['src' => 'landing/images/banner.jpeg', 'title' => 'Kegiatan Bakti Sosial'],
+          ['src' => 'landing/images/volunteers-packing-clothes-2021-09-01-15-27-23-utc.jpg', 'title' => 'Pengumpulan Donasi Pakaian'],
+          ['src' => 'landing/images/volunteers-filling-cardboard-boxes-2021-08-30-02-11-37-utc.jpg', 'title' => 'Pengemasan Paket Sembako'],
+          ['src' => 'landing/images/volunteer-with-garbage-outdoors-2021-08-28-11-56-56-utc.jpg', 'title' => 'Bakti Sosial Kebersihan Lingkungan'],
+        ];
+      @endphp
+
+      <div class="row g-4">
+        @foreach ($galleryImages as $img)
+          <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden h-100 bg-white">
+              <a href="{{ asset($img['src']) }}" data-lightbox="gallery" class="d-block overflow-hidden">
+                <img src="{{ asset($img['src']) }}"
+                     alt="{{ $img['title'] }}"
+                     class="w-100"
+                     style="height: 250px; object-fit: cover;">
+              </a>
+              <div class="p-3 text-center">
+                <h6 class="fw-bold blue mb-0">{{ $img['title'] }}</h6>
               </div>
             </div>
-        </div>
+          </div>
+        @endforeach
       </div>
     </div>
   </section>
-
-
-  <div class="gallery p-0 pb-3">
-      <div class="gallery-inner">
-        <div class="gallery-slider">
-          <div class="slide">
-            <img src="{{ asset('landing/images/asian-beautiful-boy-charity-cheerful-child-childhood-children-color-cute-dress-education-emotion_t20_b6GeGV.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/diverse-team-of-volunteers-2021-09-24-04-19-01-utc.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/people-donating-clothing-to-charity-collection-in-2021-08-26-16-13-29-utc.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/poor-village-childrens_t20_O0NOYO.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-portrat-of-romani-schoolgirl-looking-at-the-camera-younger-siblings_t20_JJYomO.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/serednie-ukraine-march-09-2011-romani-boy-and-little-girl-in-orange-pumpkin-style-dress-over-clothes_t20_dzoxaJ.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/women-breast-cancer-support-charity-concept-2021-08-27-00-01-12-utc.jpg') }}" alt="gallery img">
-          </div>
-          <div class="slide">
-            <img src="{{ asset('landing/images/volunteer-with-garbage-outdoors-2021-08-28-11-56-56-utc.jpg') }}" alt="gallery img">
-          </div>
-        </div>
-      </div>
-    </div>
-  <!-- Gallery Slider Section End -->
-
-  <!-- Involvement Banner Starts -->
-  <section class="involvement-banner py-5">
-    <div class="container">
-      <div class="involvement-banner-inner text-center text-lg-start">
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-8">
-            <div class="involvement-banner-left">
-              <ul class="list-unstyled d-flex flex-column flex-lg-row align-items-center gap-4">
-                <li>
-                  <span class="bg-white rounded-circle d-flex align-items-center justify-content-center"><img src="{{ asset('landing/images/handshake.png') }}" alt="handshake icon" class=""></span>
-                </li>
-                <li>
-                  <h3 class="mb-0 white">Best Way ot Make a Difference in the Lives of Others</h3>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="involvement-banner-right text-lg-end">
-              <a href="{{ route('contact') }}" class="btn-primary">Get Involved Now</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Involvement Banner Starts -->
+  <!-- Gallery Section Ends -->
 @endsection

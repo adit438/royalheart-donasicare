@@ -8,11 +8,11 @@
         <h6 class="mb-0">Theme Variation</h6>
         <hr>
         <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="inlineRadioOptions" id="LightTheme" value="option1">
+          <input class="form-check-input" type="radio" name="inlineRadioOptions" id="LightTheme" value="option1" checked="">
           <label class="form-check-label" for="LightTheme">Light</label>
         </div>
         <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="inlineRadioOptions" id="DarkTheme" value="option2" checked="">
+          <input class="form-check-input" type="radio" name="inlineRadioOptions" id="DarkTheme" value="option2">
           <label class="form-check-label" for="DarkTheme">Dark</label>
         </div>
         <div class="form-check form-check-inline">

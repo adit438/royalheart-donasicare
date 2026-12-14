@@ -51,10 +51,17 @@ Route::get('/search-result', [PageController::class, 'searchResult'])->name('sea
 Route::get('/error', [PageController::class, 'error'])->name('error');
 Route::get('/coming-soon', [PageController::class, 'comingSoon'])->name('coming-soon');
 
-// Autentikasi (Login, Register, Logout)
+// Autentikasi (Login Google, Register + PIN Email, Logout)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+
+    Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
+    Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+
+    Route::get('/register/verify-pin', [AuthController::class, 'showVerifyPinForm'])->name('register.verify-pin');
+    Route::post('/register/verify-pin', [AuthController::class, 'verifyPin'])->name('register.verify-pin.submit');
+    Route::post('/register/resend-pin', [AuthController::class, 'resendPin'])->name('register.resend-pin');
 
     // Langsung menuju form pendaftaran
     Route::get('/register/{role?}', [AuthController::class, 'showRegisterForm'])
@@ -68,6 +75,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// Midtrans Webhook Callback (Public, CSRF-exempt)
+Route::post('/midtrans/callback', [DonateController::class, 'midtransCallback'])->name('midtrans.callback');
+
 // Profil, Halaman & Proses Donasi (Wajib Login)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -75,6 +85,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/donate', [DonateController::class, 'index'])->name('donate');
     Route::post('/donate', [DonateController::class, 'store'])->name('donate.store');
+    Route::get('/donate/checkout/{code}', [DonateController::class, 'checkout'])->name('donate.checkout');
+    Route::post('/donate/midtrans/sync/{code}', [DonateController::class, 'syncMidtransStatus'])->name('donate.midtrans.sync');
+    Route::get('/donate/status/{code}', [DonateController::class, 'checkStatus'])->name('donate.status');
+    Route::get('/donate/receipt/{code}', [DonateController::class, 'receipt'])->name('donate.receipt');
 });
 
 // Dashboard & Manajemen Admin (Wajib Login + Role Admin)
@@ -94,6 +108,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/verifications', [DonateController::class, 'adminVerifications']);
     Route::match(['GET', 'POST'], '/admin/payments/verification/{id}', [DonateController::class, 'verifyPayment'])->name('admin.payments.verify');
     Route::match(['GET', 'POST'], '/admin/payments/verify/{id}', [DonateController::class, 'verifyPayment']);
+    Route::post('/admin/payments/{id}/resend-receipt', [DonateController::class, 'resendReceipt'])->name('admin.payments.resend-receipt');
 
     Route::get('/admin/campaigns', [CauseController::class, 'adminCampaigns'])->name('admin.campaigns');
     Route::get('/admin/campaigns/create', [CauseController::class, 'adminCampaignCreate'])->name('admin.campaigns.create');
@@ -117,6 +132,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/contacts/{id}', [ContactController::class, 'adminContactDestroy'])->name('admin.contacts.destroy');
 
     Route::get('/admin/reports', [AdminController::class, 'reports'])->name('admin.reports');
+    Route::get('/admin/search', [AdminController::class, 'search'])->name('admin.search');
 
     Route::get('/admin/activities', [AdminController::class, 'activities'])->name('admin.activities');
     Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');

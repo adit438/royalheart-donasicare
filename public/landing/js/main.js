@@ -47,18 +47,23 @@
       $(".navbar-arrow ul ul > li").has("ul").children("a").append("<i class='arrow-indicator fa fa-angle-right'></i>");
   }
   
-   /* Counter for progress bar start */
+  /* Counter for progress bar start */
   let valueDisplayss = document.querySelectorAll(".progress-num");
-  let intervall = 3000;
+  let intervall = 1500;
 
   valueDisplayss.forEach((valueDisplay) => {
+      let rawVal = valueDisplay.getAttribute("data-val");
+      let endValue = parseInt(rawVal, 10);
+      if (isNaN(endValue) || endValue <= 0) {
+          return;
+      }
       let startValue = 0;
-      let endValue = parseInt(valueDisplay.getAttribute("data-val"));
-      let duration = Math.floor(intervall / endValue);
+      let duration = Math.max(10, Math.floor(intervall / endValue));
       let counter = setInterval(function() {
           startValue += 1;
-          valueDisplay.textContent = startValue;
-          if (startValue == endValue) {
+          valueDisplay.textContent = startValue + "%";
+          if (startValue >= endValue) {
+              valueDisplay.textContent = endValue + "%";
               clearInterval(counter);
           }
       }, duration);

@@ -73,9 +73,9 @@
                 </div>
                 <div class="d-flex align-items-center mt-3 font-13">
                     @if($pendingTransactions > 0)
-                        <span class="badge bg-danger rounded-pill">{{ $pendingTransactions }} Menunggu Verifikasi</span>
+                        <span class="badge bg-warning text-dark rounded-pill">{{ $pendingTransactions }} Menunggu Pembayaran Midtrans</span>
                     @else
-                        <span class="text-success"><i class="bi bi-check-all me-1"></i>Semua terverifikasi</span>
+                        <span class="text-success"><i class="bi bi-check-all me-1"></i>Semua transaksi Midtrans lunas</span>
                     @endif
                 </div>
             </div>

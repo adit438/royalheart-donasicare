@@ -1,6 +1,6 @@
 @extends('landing.layouts.app')
 
-@section('title', 'Edit Profil - RoyalHeart')
+@section('title', 'Edit Profil - DonasiCare')
 
 @php
     $user = $user ?? Auth::user();

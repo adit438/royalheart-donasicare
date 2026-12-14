@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\AdminActivity;
@@ -271,5 +272,55 @@ class AdminController extends Controller
     public function error500()
     {
         return view('admin.pages-error-500');
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+
+        $campaignsQuery = Campaign::with('category')->latest();
+        $donationsQuery = Donation::with('campaign')->latest();
+
+        if ($q !== '') {
+            $campaignsQuery->where(function ($query) use ($q): void {
+                $query->where('title', 'like', "%{$q}%")
+                    ->orWhere('short_description', 'like', "%{$q}%")
+                    ->orWhere('slug', 'like', "%{$q}%");
+            });
+
+            $donationsQuery->where(function ($query) use ($q): void {
+                $query->where('donation_code', 'like', "%{$q}%")
+                    ->orWhere('midtrans_order_id', 'like', "%{$q}%")
+                    ->orWhere('receipt_number', 'like', "%{$q}%")
+                    ->orWhere('donor_name', 'like', "%{$q}%")
+                    ->orWhere('donor_email', 'like', "%{$q}%");
+            });
+        }
+
+        $campaigns = $campaignsQuery->take(5)->get()->map(function (Campaign $c): array {
+            return [
+                'id' => $c->id,
+                'title' => $c->title,
+                'category' => $c->category->name ?? 'Umum',
+                'collected' => 'Rp ' . number_format((float) $c->collected_amount, 0, ',', '.'),
+                'url' => route('admin.campaigns.edit', $c->id),
+            ];
+        });
+
+        $donations = $donationsQuery->take(5)->get()->map(function (Donation $d): array {
+            return [
+                'id' => $d->id,
+                'code' => $d->donation_code,
+                'donor_name' => $d->donor_name,
+                'amount' => 'Rp ' . number_format((float) $d->amount, 0, ',', '.'),
+                'status' => $d->status,
+                'url' => route('admin.payments.verification', ['search' => $d->donation_code]),
+            ];
+        });
+
+        return response()->json([
+            'campaigns' => $campaigns,
+            'donations' => $donations,
+        ]);
     }
 }

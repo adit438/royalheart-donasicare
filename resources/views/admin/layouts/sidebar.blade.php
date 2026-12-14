@@ -70,13 +70,13 @@
 
             <li class="{{ request()->routeIs('admin.payments.verification*') ? 'mm-active' : '' }}">
                 <a href="{{ route('admin.payments.verification') }}">
-                    <div class="parent-icon"><span class="material-symbols-outlined">verified</span></div>
-                    <div class="menu-title">Verifikasi Pembayaran</div>
+                    <div class="parent-icon"><span class="material-symbols-outlined">payments</span></div>
+                    <div class="menu-title">Transaksi Midtrans</div>
                     @php
                         $pendingCount = \App\Models\Donation::where('status', 'pending')->count();
                     @endphp
                     @if($pendingCount > 0)
-                        <span class="badge rounded-pill bg-danger ms-auto">{{ $pendingCount }}</span>
+                        <span class="badge rounded-pill bg-warning text-dark ms-auto">{{ $pendingCount }}</span>
                     @endif
                 </a>
             </li>

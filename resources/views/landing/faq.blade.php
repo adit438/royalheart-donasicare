@@ -1,110 +1,92 @@
 @extends('landing.layouts.app')
 
 @section('content')
-<!-- Header Section End -->
-
   <!-- Breadcrumb Section Starts -->
-  <section class="breadcrumb position-relative mb-0">
+  <section class="breadcrumb position-relative d-flex align-items-center justify-content-center py-5">
     <div class="overlay"></div>
-    <div class="container text-center position-absolute top-50 start-50 translate-middle">
-      <div class="breadcrumb-inner">
-        <h2 class="white mb-0">Faq</h2>
-      </div>
+    <div class="container position-relative z-1 text-center white">
+      <h1 class="white mb-2">Tanya Jawab (FAQ)</h1>
+      <ul class="list-unstyled d-flex justify-content-center gap-2 mb-0">
+        <li><a href="{{ route('home') }}" class="white">Beranda</a></li>
+        <li><span class="white">/</span></li>
+        <li class="primary active fw-bold">FAQ</li>
+      </ul>
     </div>
   </section>
   <!-- Breadcrumb Section Ends -->
 
   <!-- Faq Top Section Starts -->
-  <section class="faq-top">
+  <section class="faq-top py-5">
     <div class="container">
       <div class="faq-top-inner">
-        <div class="faq-top-title text-center">
-          <span class="h4 fw-bold playfair blue">Faq</span>
-          <h2 class="mt-1 mb-5">General Questions</h2>
+        <div class="faq-top-title text-center mb-5">
+          <span class="h4 fw-bold playfair blue">Tanya Jawab</span>
+          <h2 class="mt-1 mb-0">Pertanyaan yang Sering Diajukan</h2>
         </div>
         <div class="faq-top-body">
-          <div class="row gy-5 gx-lg-5">
+          <div class="row gy-4 gx-lg-5 align-items-start">
             <div class="col-lg-8">
-              <div class="faq-top-body-left">
-                <div class="accordion" id="accordionExample1">
-                  <div class="accordion-item rounded-0 mb-2 border-0 ">
+              <div class="accordion" id="accordionFaqPage">
+                @php
+                  $faqs = [
+                    [
+                      'q' => '01. Apa saja program kemanusiaan yang dijalankan DonasiCare?',
+                      'a' => 'DonasiCare berfokus pada bantuan pendidikan anak, akses air bersih, layanan kesehatan, pemenuhan pangan keluarga prasejahtera, serta tanggap darurat bencana alam.',
+                    ],
+                    [
+                      'q' => '02. Bagaimana cara berdonasi di website DonasiCare?',
+                      'a' => 'Masuk ke akun Anda, buka halaman Donasi, pilih program dan nominal donasi, lalu selesaikan pembayaran melalui Midtrans (Virtual Account, QRIS / GoPay, atau Kartu Kredit/Debit) dalam batas waktu 5 menit.',
+                    ],
+                    [
+                      'q' => '03. Apakah saya mendapatkan bukti pembayaran atau resi resmi?',
+                      'a' => 'Ya. Segera setelah pembayaran berhasil (Settlement) di Midtrans, nota/resi resmi langsung tampil di halaman website untuk dicetak dan juga dikirimkan otomatis ke alamat email Anda.',
+                    ],
+                    [
+                      'q' => '04. Bagaimana transparansi penyaluran dana donasi?',
+                      'a' => 'Setiap donasi yang masuk tercatat dengan kode transaksi unik dan langsung menambah total dana terkumpul pada program kampanye terkait secara real-time.',
+                    ],
+                    [
+                      'q' => '05. Bagaimana cara bergabung menjadi relawan DonasiCare?',
+                      'a' => 'Anda dapat melihat jadwal kegiatan sosial terbaru pada menu Kegiatan, atau menghubungi tim kami melalui halaman Kontak untuk mendaftar sebagai relawan lapangan.',
+                    ],
+                  ];
+                @endphp
+
+                @foreach ($faqs as $idx => $faq)
+                  <div class="accordion-item border-0 shadow-sm rounded-3 mb-3 overflow-hidden">
                     <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="true" aria-controls="collapseSix">
-                        01. What does your charity do?
+                      <button class="accordion-button {{ $idx === 0 ? '' : 'collapsed' }} bg-white fw-bold shadow-none p-4 h5 mb-0"
+                              type="button"
+                              data-bs-toggle="collapse"
+                              data-bs-target="#faqCollapse{{ $idx }}"
+                              aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+                              aria-controls="faqCollapse{{ $idx }}">
+                        {{ $faq['q'] }}
                       </button>
                     </h2>
-                    <div id="collapseSix" class="accordion-collapse collapse show" data-bs-parent="#accordionExample1">
-                      <div class="accordion-body text">
-                        We work to provide education, healthcare, and essential support for communities in need. Every donation helps us create long-term impact and improve lives.
+                    <div id="faqCollapse{{ $idx }}"
+                         class="accordion-collapse collapse {{ $idx === 0 ? 'show' : '' }}"
+                         data-bs-parent="#accordionFaqPage">
+                      <div class="accordion-body text-muted pt-0 px-4 pb-4">
+                        {{ $faq['a'] }}
                       </div>
                     </div>
                   </div>
-                  <div class="accordion-item mb-2 border-0">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
-                        02. How are donations used?
-                      </button>
-                    </h2>
-                    <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionExample1">
-                      <div class="accordion-body text">
-                        Transparency is important to us. Your contribution goes directly toward funding our programs—such as these key initiatives. A small portion covers essential operational costs to keep our mission sustainable.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
-                        03. Is my donation tax-deductible?
-                      </button>
-                    </h2>
-                    <div id="collapseEight" class="accordion-collapse collapse" data-bs-parent="#accordionExample1">
-                      <div class="accordion-body text">
-                        Yes. We are a registered nonprofit organization, and all donations are tax-deductible to the extent allowed by law. After donating, you’ll receive a receipt for your records.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
-                        04. Can I make a monthly donation?
-                      </button>
-                    </h2>
-                    <div id="collapseNine" class="accordion-collapse collapse" data-bs-parent="#accordionExample1">
-                      <div class="accordion-body text">
-                        Absolutely! Monthly giving helps us plan ahead and provide continuous support. You can easily set up a recurring donation through our secure platform.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 rounded-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen">
-                        05. How can I volunteer or get involved?
-                      </button>
-                    </h2>
-                    <div id="collapseTen" class="accordion-collapse collapse" data-bs-parent="#accordionExample1">
-                      <div class="accordion-body text">
-                        We welcome passionate volunteers! You can join us by helping at events, spreading awareness online, or contributing your skills. Visit our website to get started.                     
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 rounded-0">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEleven" aria-expanded="false" aria-controls="collapseEleven">
-                        06. How can I volunteer or get involved?
-                      </button>
-                    </h2>
-                    <div id="collapseEleven" class="accordion-collapse collapse" data-bs-parent="#accordionExample1">
-                      <div class="accordion-body text">
-                        We welcome passionate volunteers! You can join us by helping at events, spreading awareness online, or contributing your skills. Visit our website to get started.                     
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                @endforeach
               </div>
             </div>
-            <div class="col-lg-4 d-flex">
-              <div class="faq-top-body-right h-100">
-                <img src="{{ asset('landing/images/smiling-volunteer-organization-member-2021-08-31-07-03-46-utc.jpg') }}" alt="faq image" class="w-100 object-fit-cover h-100">
+
+            <div class="col-lg-4">
+              <div class="card border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                <img src="{{ asset('landing/images/faqq.jpg') }}" alt="FAQ DonasiCare" class="w-100" style="height: 220px; object-fit: cover;">
+                <div class="p-4">
+                  <h4 class="blue fw-bold mb-2">Masih Ada Pertanyaan?</h4>
+                  <p class="small text-muted mb-4">Tim layanan donatur kami siap membantu menjawab pertanyaan Anda seputar program, donasi, maupun kegiatan relawan.</p>
+                  <div class="d-grid gap-2">
+                    <a href="{{ route('contact') }}" class="btn btn-primary fw-semibold py-2">Hubungi Kami</a>
+                    <a href="{{ route('donate') }}" class="btn btn-outline-primary fw-semibold py-2">Salurkan Donasi</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -113,242 +95,4 @@
     </div>
   </section>
   <!-- Faq Top Section Ends -->
-
-  <!-- Volunteer Banner Section Start -->
-  <section class="volunteer-banner position-relative z-1">
-    <div class="overlay"></div>
-    <div class="container position-relative">
-      <div class="volunteer-banner-inner white pb-8 text-center text-lg-start">
-        <div class="row align-items-center gy-5">
-          <div class="col-lg-8">
-            <div class="volunteer-banner-left">
-              <span class="h4 fw-bold playfair">Volunteer With us</span>
-              <h2 class="mt-1 mb-3">Charity activities are taken place around the world</h2>
-              <p class="mb-0">'Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio quo est porro hic placeat sequi repellendus nemo? Doloremque, provident!</p>
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="volunteer-banner-right text-center text-lg-end">
-              <a href="{{ route('pages.volunteer') }}" class="btn-primary">Read More</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Volunteer Banner Section End -->
-
-  <!-- Faq Section Start -->
-  <section class="faq pt-0 position-relative bg-light">
-    <div class="container">
-      <div class="faq-inner position-relative z-2" style="margin-top: -100px;">
-        <div class="row gx-lg-5 gy-5 gy-lg-0">
-          <div class="col-lg-6 order-2 order-lg-1">
-            <div class="faq-left">
-              <img src="{{ asset('landing/images/teen-volunteer-girl-2021-08-27-09-31-01-utc.jpg') }}" alt="volunteer-girl" class="w-100">
-            </div>
-          </div>
-          <div class="col-lg-6 order-1 order-lg-2 m-0">
-            <div class="faq-right text-center text-lg-start">
-              <span class="h4 fw-bold playfair white">Faq</span>
-              <h2 class="mt-1 mb-5">We Need Your Help</h2>
-              <div class="faq-accordion text-start">
-                <div class="accordion" id="accordionExample2">
-                  <div class="accordion-item rounded-0 mb-2 border-0 ">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                        01. What does your charity do?
-                      </button>
-                    </h2>
-                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample2">
-                      <div class="accordion-body text">
-                        We work to provide education, healthcare, and essential support for communities in need. Every donation helps us create long-term impact and improve lives.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item mb-2 border-0">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        02. How are donations used?
-                      </button>
-                    </h2>
-                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample2">
-                      <div class="accordion-body text">
-                        Transparency is important to us. Your contribution goes directly toward funding our programs—such as these key initiatives. A small portion covers essential operational costs to keep our mission sustainable.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                        03. Is my donation tax-deductible?
-                      </button>
-                    </h2>
-                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample2">
-                      <div class="accordion-body text">
-                        Yes. We are a registered nonprofit organization, and all donations are tax-deductible to the extent allowed by law. After donating, you’ll receive a receipt for your records.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                        04. Can I make a monthly donation?
-                      </button>
-                    </h2>
-                    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample2">
-                      <div class="accordion-body text">
-                        Absolutely! Monthly giving helps us plan ahead and provide continuous support. You can easily set up a recurring donation through our secure platform.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 rounded-0">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 collapsed bg-grey fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                        05. How can I volunteer or get involved?
-                      </button>
-                    </h2>
-                    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample2">
-                      <div class="accordion-body text">
-                        We welcome passionate volunteers! You can join us by helping at events, spreading awareness online, or contributing your skills. Visit our website to get started.                     
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Faq Section End -->
-
-  <!-- Faq-Bottom Start -->
-  <section class="faq-bottom">
-    <div class="container">
-      <div class="faq-bottom-inner">
-        <div class="faq-bottom-title text-center">
-          <span class="h4 fw-bold playfair blue">What we do</span>
-          <h2 class="mt-1 mb-5">Questions & Answers</h2>
-        </div>
-        <div class="faq-bottom-body">
-          <div class="row gy-5 gx-lg-5">
-            <div class="col-lg-4 d-flex">
-              <div class="faq-bottom-body-left h-100">
-                <div class="volunteer-form text-center p-5 white position-relative h-100">
-                  <div class="overlay"></div>
-                  <div class="volunteer-form-inner position-relative">
-                    <h3 class="mb-2 white">Still Have Questions?</h3>
-                    <p class="mb-4">Tell us what is confusing you through email.</p>
-                    <form>
-                      <input type="text" name="name" placeholder="Full Name" class="mb-3 bg-white">
-                      <input type="email" name="email" placeholder="Email Address" class="mb-3 bg-white">
-                      <textarea name="message" placeholder="Message..." class="mb-3 bg-white" rows="4"></textarea>
-                      <button class="btn-primary border-0">Submit Now</button>
-                    </form>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-8">
-              <div class="faq-bottom-body-right p-6 bg-grey">
-                <div class="accordion" id="accordionExample">
-                  <div class="accordion-item rounded-0 mb-2 border-0 ">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 bg-white fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwelve" aria-expanded="true" aria-controls="collapseTwelve">
-                        01. What does your charity do?
-                      </button>
-                    </h2>
-                    <div id="collapseTwelve" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-                      <div class="accordion-body text bg-grey pt-4">
-                        We work to provide education, healthcare, and essential support for communities in need. Every donation helps us create long-term impact and improve lives.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item mb-2 border-0">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-white fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThirteen" aria-expanded="false" aria-controls="collapseThirteen">
-                        02. How are donations used?
-                      </button>
-                    </h2>
-                    <div id="collapseThirteen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                      <div class="accordion-body text bg-grey pt-4">
-                        Transparency is important to us. Your contribution goes directly toward funding our programs—such as these key initiatives. A small portion covers essential operational costs to keep our mission sustainable.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-white fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseForteen" aria-expanded="false" aria-controls="collapseForteen">
-                        03. Is my donation tax-deductible?
-                      </button>
-                    </h2>
-                    <div id="collapseForteen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                      <div class="accordion-body text bg-grey pt-4">
-                        Yes. We are a registered nonprofit organization, and all donations are tax-deductible to the extent allowed by law. After donating, you’ll receive a receipt for your records.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button collapsed bg-white fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFifteen" aria-expanded="false" aria-controls="collapseFifteen">
-                        04. Can I make a monthly donation?
-                      </button>
-                    </h2>
-                    <div id="collapseFifteen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                      <div class="accordion-body text bg-grey pt-4">
-                        Absolutely! Monthly giving helps us plan ahead and provide continuous support. You can easily set up a recurring donation through our secure platform.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item border-0 rounded-0 mb-2">
-                    <h2 class="accordion-header">
-                      <button class="accordion-button rounded-0 collapsed bg-white fw-bold shadow-none p-4 mb-0 h5 text-capitalize" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSixteen" aria-expanded="false" aria-controls="collapseSixteen">
-                        05. How can I volunteer or get involved?
-                      </button>
-                    </h2>
-                    <div id="collapseSixteen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                      <div class="accordion-body text bg-grey pt-4">
-                        We welcome passionate volunteers! You can join us by helping at events, spreading awareness online, or contributing your skills. Visit our website to get started.                     
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Faq-Bottom Start -->
-
-  <!-- Involvement Banner Starts -->
-  <section class="involvement-banner py-5">
-    <div class="container">
-      <div class="involvement-banner-inner text-center text-lg-start">
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-8">
-            <div class="involvement-banner-left">
-              <ul class="list-unstyled d-flex flex-column flex-lg-row align-items-center gap-4">
-                <li>
-                  <span class="bg-white rounded-circle d-flex align-items-center justify-content-center"><img src="{{ asset('landing/images/handshake.png') }}" alt="handshake icon" class=""></span>
-                </li>
-                <li>
-                  <h3 class="mb-0 white">Best Way ot Make a Difference in the Lives of Others</h3>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="involvement-banner-right text-lg-end">
-              <a href="{{ route('contact') }}" class="btn-primary">Get Involved Now</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Involvement Banner Starts -->
 @endsection
